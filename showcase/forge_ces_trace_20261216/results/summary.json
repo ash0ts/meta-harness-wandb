@@ -1,0 +1,588 @@
+{
+  "schema": "mhforge.ces-trace-results/1",
+  "campaign": "mh-ces-trace-20261216",
+  "contract_sha256": "e3bf226386b35c044e6975c6366cadf86ac6d917a1270c5d897d298ddafc5d28",
+  "completed_utc": "2026-12-16T18:37:13.322527+00:00",
+  "validation_search": {
+    "tasks": {
+      "USPTO": 30,
+      "Symptom2Disease": 50,
+      "LawBench": 50,
+      "total": 130
+    },
+    "evolution_rows": [
+      {
+        "iteration": 0,
+        "system": "no_memory",
+        "axis": "baseline",
+        "hypothesis": "Canonical reference baseline",
+        "val_macro_percent": 25.78,
+        "val_by_dataset": {
+          "Dataset_1": 13.33,
+          "Dataset_2": 60.0,
+          "Dataset_3": 4.0
+        },
+        "mean_prompt_chars": 1158.1
+      },
+      {
+        "iteration": 0,
+        "system": "fewshot_5",
+        "axis": "baseline",
+        "hypothesis": "Canonical reference baseline",
+        "val_macro_percent": 33.78,
+        "val_by_dataset": {
+          "Dataset_1": 13.33,
+          "Dataset_2": 68.0,
+          "Dataset_3": 20.0
+        },
+        "mean_prompt_chars": 2733.3
+      },
+      {
+        "iteration": 0,
+        "system": "fewshot_all",
+        "axis": "baseline",
+        "hypothesis": "Canonical reference baseline",
+        "val_macro_percent": 43.33,
+        "val_by_dataset": {
+          "Dataset_1": 20.0,
+          "Dataset_2": 84.0,
+          "Dataset_3": 26.0
+        },
+        "mean_prompt_chars": 23845.0
+      },
+      {
+        "iteration": 1,
+        "system": "hybrid_ngram_tfidf_retrieval",
+        "axis": "exploitation",
+        "hypothesis": "Ranking stored examples by hybrid Unicode word+char-bigram TF-IDF cosine similarity and filling the full 30k budget (most-similar nearest the query) improves accuracy over unordered few-shot injection, especially on non-ASCII and symbol-dense inputs.",
+        "code_sha256": "4292ced9394fd7f81d3f80acc63736a9a332b62b98dc673885ad2213402fdd61",
+        "val_macro_percent": 34.89,
+        "val_by_dataset": {
+          "Dataset_1": 16.67,
+          "Dataset_2": 70.0,
+          "Dataset_3": 18.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 16.67,
+          "Symptom2Disease": 70.0,
+          "LawBench": 18.0
+        },
+        "mean_prompt_chars": 23538.3
+      },
+      {
+        "iteration": 1,
+        "system": "label_prototype_anchor",
+        "axis": "exploitation",
+        "hypothesis": "Injecting the full canonical label vocabulary plus one similarity-ranked prototype example per label anchors the model to exact target strings and delimiters, reducing format-drift errors on sparse large-label pools.",
+        "code_sha256": "7ed3fbd2c5dacf3d28ffdddae01466e995f2a7dcdd1809c172abc9a3623b59fe",
+        "val_macro_percent": 34.22,
+        "val_by_dataset": {
+          "Dataset_1": 6.67,
+          "Dataset_2": 66.0,
+          "Dataset_3": 30.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 6.67,
+          "Symptom2Disease": 66.0,
+          "LawBench": 30.0
+        },
+        "mean_prompt_chars": 15783.7
+      },
+      {
+        "iteration": 1,
+        "system": "coverage_fill_retrieval",
+        "axis": "exploration",
+        "hypothesis": "Filling the context budget with similarity-ranked examples plus round-robin coverage of every unseen label exposes the model to more distinct answer types than similarity-only retrieval, improving accuracy on sparse large-label pools without sacrificing dense-pool performance.",
+        "code_sha256": "8f312ca56bd2d91747ef61fc5e95f4a067f9682ecddd735539c27df88e145f53",
+        "val_macro_percent": 51.78,
+        "val_by_dataset": {
+          "Dataset_1": 23.33,
+          "Dataset_2": 90.0,
+          "Dataset_3": 42.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 23.33,
+          "Symptom2Disease": 90.0,
+          "LawBench": 42.0
+        },
+        "mean_prompt_chars": 23759.5
+      },
+      {
+        "iteration": 2,
+        "system": "budget_max_fill_retrieval",
+        "axis": "exploitation",
+        "hypothesis": "",
+        "code_sha256": "d57b670df5edfbabc2600eab12056b815a84db6f79d9376e8c7851902864df65",
+        "val_macro_percent": 48.67,
+        "val_by_dataset": {
+          "Dataset_1": 20.0,
+          "Dataset_2": 80.0,
+          "Dataset_3": 46.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 20.0,
+          "Symptom2Disease": 80.0,
+          "LawBench": 46.0
+        },
+        "mean_prompt_chars": 23945.4
+      },
+      {
+        "iteration": 2,
+        "system": "structure_aware_delimiter_anchor",
+        "axis": "exploitation",
+        "hypothesis": "",
+        "code_sha256": "683ee1727e21e392f89d79aa9f978d47a46040e0318cfe21553f500f0b38de47",
+        "val_macro_percent": 51.56,
+        "val_by_dataset": {
+          "Dataset_1": 26.67,
+          "Dataset_2": 86.0,
+          "Dataset_3": 42.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 26.67,
+          "Symptom2Disease": 86.0,
+          "LawBench": 42.0
+        },
+        "mean_prompt_chars": 23121.2
+      },
+      {
+        "iteration": 2,
+        "system": "pseudo_feedback_expansion_retrieval",
+        "axis": "exploration",
+        "hypothesis": "",
+        "code_sha256": "6ca83fcd5f4c11dc5bf75fac2403af8bc3bc7a91ccc1bc51f170201e5a46c92a",
+        "val_macro_percent": 44.89,
+        "val_by_dataset": {
+          "Dataset_1": 16.67,
+          "Dataset_2": 80.0,
+          "Dataset_3": 38.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 16.67,
+          "Symptom2Disease": 80.0,
+          "LawBench": 38.0
+        },
+        "mean_prompt_chars": 22975.1
+      }
+    ],
+    "selected_candidate": {
+      "iteration": 1,
+      "system": "coverage_fill_retrieval",
+      "axis": "exploration",
+      "hypothesis": "Filling the context budget with similarity-ranked examples plus round-robin coverage of every unseen label exposes the model to more distinct answer types than similarity-only retrieval, improving accuracy on sparse large-label pools without sacrificing dense-pool performance.",
+      "code_sha256": "8f312ca56bd2d91747ef61fc5e95f4a067f9682ecddd735539c27df88e145f53",
+      "val_macro_percent": 51.78,
+      "val_by_dataset": {
+        "Dataset_1": 23.33,
+        "Dataset_2": 90.0,
+        "Dataset_3": 42.0
+      },
+      "val_by_real_dataset": {
+        "USPTO": 23.33,
+        "Symptom2Disease": 90.0,
+        "LawBench": 42.0
+      },
+      "mean_prompt_chars": 23759.5
+    },
+    "ces_val_versions": {
+      "no_memory": "01a27fb3-965c-7a98-846b-c3ff88c4da49",
+      "fewshot_5": "01a27fb6-cd0a-7bbb-9b5c-fc42c2279b35",
+      "fewshot_all": "01a27fba-7e3f-78d5-93ec-0601a57b2aaf",
+      "hybrid_ngram_tfidf_retrieval": "01a27fbe-da86-7a46-9c4c-48b431df180e",
+      "label_prototype_anchor": "01a27fc4-808e-78c6-ae41-256a38ab84e9",
+      "coverage_fill_retrieval": "01a27fc8-6b22-7788-b2e2-46d98644b258",
+      "budget_max_fill_retrieval": "01a27fce-800d-7229-896f-775d0d45c5db",
+      "structure_aware_delimiter_anchor": "01a27fd2-5bf3-7547-b0fb-47e634f6cb01",
+      "pseudo_feedback_expansion_retrieval": "01a27fd6-31cb-7790-9e05-b3f8b08e479d"
+    }
+  },
+  "mce_412_test": {
+    "arms": {
+      "no_memory": {
+        "macro_accuracy_percent": 27.5409,
+        "per_dataset_percent": {
+          "USPTO": 11.0,
+          "Symptom2Disease": 64.6226,
+          "LawBench": 7.0
+        },
+        "calls_per_task": 1.0,
+        "total_cost_usd": 0.054752,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 1158.2,
+        "latency_p50_s": 10.3019,
+        "latency_p95_s": 37.7476
+      },
+      "fewshot_5": {
+        "macro_accuracy_percent": 34.5472,
+        "per_dataset_percent": {
+          "USPTO": 10.0,
+          "Symptom2Disease": 72.6415,
+          "LawBench": 21.0
+        },
+        "calls_per_task": 1.0,
+        "total_cost_usd": 0.066462,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 2540.7,
+        "latency_p50_s": 10.3891,
+        "latency_p95_s": 58.866
+      },
+      "fewshot_all": {
+        "macro_accuracy_percent": 45.1069,
+        "per_dataset_percent": {
+          "USPTO": 19.0,
+          "Symptom2Disease": 86.3208,
+          "LawBench": 30.0
+        },
+        "calls_per_task": 1.0,
+        "total_cost_usd": 0.188291,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 23744.6,
+        "latency_p50_s": 7.9306,
+        "latency_p95_s": 52.5552
+      },
+      "mh_score_only": {
+        "candidate_name": "stratified_contrastive",
+        "macro_accuracy_percent": 43.4214,
+        "per_dataset_percent": {
+          "USPTO": 19.0,
+          "Symptom2Disease": 87.2642,
+          "LawBench": 24.0
+        },
+        "calls_per_task": 1.0,
+        "total_cost_usd": 0.161481,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 16786.4,
+        "latency_p50_s": 10.7717,
+        "latency_p95_s": 53.5957
+      },
+      "mh_ces_trace": {
+        "candidate_name": "coverage_fill_retrieval",
+        "macro_accuracy_percent": 48.9119,
+        "per_dataset_percent": {
+          "USPTO": 17.0,
+          "Symptom2Disease": 87.7358,
+          "LawBench": 42.0
+        },
+        "calls_per_task": 1.0,
+        "total_cost_usd": 0.190616,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 23760.4,
+        "latency_p50_s": 9.8532,
+        "latency_p95_s": 62.7581
+      },
+      "fewshot_stop3_else5": {
+        "macro_accuracy_percent": 45.9497,
+        "per_dataset_percent": {
+          "USPTO": 18.0,
+          "Symptom2Disease": 85.8491,
+          "LawBench": 34.0
+        },
+        "calls_per_task": 3.6796,
+        "early_stops": 272,
+        "early_stopped_wrong": 62,
+        "total_cost_usd": 0.732074,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 23744.6,
+        "latency_p50_s": 10.6884,
+        "latency_p95_s": 132.3822
+      },
+      "fewshot_parallel5": {
+        "macro_accuracy_percent": 43.9686,
+        "per_dataset_percent": {
+          "USPTO": 19.0,
+          "Symptom2Disease": 84.9057,
+          "LawBench": 28.0
+        },
+        "calls_per_task": 5,
+        "early_stops": 0,
+        "early_stopped_wrong": 0,
+        "total_cost_usd": 0.948311,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 23744.6,
+        "latency_p50_s": 12.5859,
+        "latency_p95_s": 80.103
+      }
+    },
+    "comparisons": {
+      "ces_trace_minus_score_only": {
+        "delta_pp": 5.4906,
+        "ci95_pp": [
+          1.8239,
+          9.0629
+        ],
+        "paired_counts": {
+          "gain": 31,
+          "loss": 14,
+          "both_correct": 214,
+          "both_wrong": 153
+        }
+      },
+      "ces_trace_minus_fewshot_all": {
+        "delta_pp": 3.805,
+        "ci95_pp": [
+          0.3333,
+          7.239
+        ],
+        "paired_counts": {
+          "gain": 27,
+          "loss": 14,
+          "both_correct": 218,
+          "both_wrong": 153
+        }
+      },
+      "score_only_minus_fewshot_all": {
+        "delta_pp": -1.6855,
+        "ci95_pp": [
+          -5.195,
+          1.7862
+        ],
+        "paired_counts": {
+          "gain": 18,
+          "loss": 22,
+          "both_correct": 210,
+          "both_wrong": 162
+        }
+      },
+      "fewshot_all_minus_fewshot_5": {
+        "delta_pp": 10.5597,
+        "ci95_pp": [
+          6.7358,
+          14.5031
+        ],
+        "paired_counts": {
+          "gain": 57,
+          "loss": 10,
+          "both_correct": 175,
+          "both_wrong": 170
+        }
+      },
+      "fewshot_5_minus_no_memory": {
+        "delta_pp": 7.0063,
+        "ci95_pp": [
+          4.1824,
+          10.0881
+        ],
+        "paired_counts": {
+          "gain": 36,
+          "loss": 6,
+          "both_correct": 149,
+          "both_wrong": 221
+        }
+      },
+      "parallel5_minus_fewshot_all": {
+        "delta_pp": -1.1384,
+        "ci95_pp": [
+          -2.9434,
+          0.5283
+        ],
+        "paired_counts": {
+          "gain": 3,
+          "loss": 8,
+          "both_correct": 224,
+          "both_wrong": 177
+        }
+      },
+      "stop3_else5_minus_parallel5": {
+        "delta_pp": 1.9811,
+        "ci95_pp": [
+          -0.1761,
+          4.1572
+        ],
+        "paired_counts": {
+          "gain": 10,
+          "loss": 3,
+          "both_correct": 224,
+          "both_wrong": 175
+        }
+      },
+      "ces_trace_minus_stop3_else5": {
+        "delta_pp": 2.9623,
+        "ci95_pp": [
+          -0.5849,
+          6.3962
+        ],
+        "paired_counts": {
+          "gain": 27,
+          "loss": 16,
+          "both_correct": 218,
+          "both_wrong": 151
+        }
+      }
+    }
+  },
+  "finer_100_untouched_transfer": {
+    "arms": {
+      "no_memory": {
+        "accuracy_percent": 58.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.011226,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.6055,
+        "latency_p95_s": 13.4181,
+        "mean_prompt_chars": 7074.6
+      },
+      "fewshot_5": {
+        "accuracy_percent": 59.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.012596,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 10.0289,
+        "latency_p95_s": 48.3681,
+        "mean_prompt_chars": 8856.1
+      },
+      "fewshot_all": {
+        "accuracy_percent": 74.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.034581,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 6.7736,
+        "latency_p95_s": 21.157,
+        "mean_prompt_chars": 36905.2
+      },
+      "mh_score_only": {
+        "candidate_name": "stratified_contrastive",
+        "accuracy_percent": 68.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.023271,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.9924,
+        "latency_p95_s": 27.1931,
+        "mean_prompt_chars": 20680.2
+      },
+      "mh_ces_trace": {
+        "candidate_name": "coverage_fill_retrieval",
+        "accuracy_percent": 74.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.036011,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 14.5958,
+        "latency_p95_s": 48.0887,
+        "mean_prompt_chars": 36498.2
+      },
+      "fewshot_stop3_else5": {
+        "accuracy_percent": 72.0,
+        "calls_per_task": 3.22,
+        "early_stops": 89,
+        "early_stopped_wrong": 19,
+        "cost_usd": 0.113071,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 6.2339,
+        "latency_p95_s": 32.3334,
+        "mean_prompt_chars": 36905.2
+      },
+      "fewshot_parallel5": {
+        "accuracy_percent": 71.0,
+        "calls_per_task": 5.0,
+        "cost_usd": 0.171758,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.0941,
+        "latency_p95_s": 18.3494,
+        "mean_prompt_chars": 36905.2
+      }
+    },
+    "comparisons": {
+      "ces_trace_minus_score_only": {
+        "delta_pp": 6.0,
+        "ci95_pp": [
+          0.0,
+          12.0
+        ],
+        "paired_counts": {
+          "gain": 8,
+          "loss": 2,
+          "both_correct": 66,
+          "both_wrong": 24
+        }
+      },
+      "ces_trace_minus_fewshot_all": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -6.0,
+          6.0
+        ],
+        "paired_counts": {
+          "gain": 4,
+          "loss": 4,
+          "both_correct": 70,
+          "both_wrong": 22
+        }
+      },
+      "score_only_minus_fewshot_all": {
+        "delta_pp": -6.0,
+        "ci95_pp": [
+          -12.0,
+          0.0
+        ],
+        "paired_counts": {
+          "gain": 2,
+          "loss": 8,
+          "both_correct": 66,
+          "both_wrong": 24
+        }
+      },
+      "fewshot_all_minus_fewshot_5": {
+        "delta_pp": 15.0,
+        "ci95_pp": [
+          7.0,
+          24.0
+        ],
+        "paired_counts": {
+          "gain": 18,
+          "loss": 3,
+          "both_correct": 56,
+          "both_wrong": 23
+        }
+      },
+      "fewshot_5_minus_no_memory": {
+        "delta_pp": 1.0,
+        "ci95_pp": [
+          -6.0,
+          8.0
+        ],
+        "paired_counts": {
+          "gain": 7,
+          "loss": 6,
+          "both_correct": 52,
+          "both_wrong": 35
+        }
+      },
+      "parallel5_minus_fewshot_all": {
+        "delta_pp": -3.0,
+        "ci95_pp": [
+          -8.0,
+          1.0
+        ],
+        "paired_counts": {
+          "gain": 1,
+          "loss": 4,
+          "both_correct": 70,
+          "both_wrong": 25
+        }
+      },
+      "stop3_else5_minus_parallel5": {
+        "delta_pp": 1.0,
+        "ci95_pp": [
+          -2.0,
+          5.0
+        ],
+        "paired_counts": {
+          "gain": 2,
+          "loss": 1,
+          "both_correct": 70,
+          "both_wrong": 27
+        }
+      }
+    }
+  },
+  "ledger": {
+    "attempts_by_status": {
+      "bounded_unknown": 3826,
+      "complete": 6024,
+      "rate_limited": 1464
+    },
+    "solver_observed_usd": 2.628595,
+    "proposer_observed_usd": 0.214581,
+    "total_observed_usd": 2.843176,
+    "total_unknown_upper_usd": 11.920297
+  }
+}

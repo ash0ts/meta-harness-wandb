@@ -1,0 +1,87 @@
+{
+  "schema": "mhforge.ces-trace-contract/1",
+  "campaign": "mh-ces-trace-20261216",
+  "created_utc": "2026-12-16T16:22:00Z",
+  "question": "Holding solver model, proposer model, 2x3 search budget, 30,000-character context ceiling, and domain-agnostic AST gates identical to the scorecard-only search (mh-forge-search-20261215), does giving the Meta-Harness proposer row-level CoreWeave Evaluations (CES wandb.EvalTable) diffs and Agent Lens span telemetry produce a frozen Python MemorySystem that avoids cross-script and sparse-pool regressions on the 412-task MCE test split and untouched 100-task FiNER XBRL benchmark?",
+  "upstream": {
+    "repo": "https://github.com/stanford-iris-lab/meta-harness",
+    "commit": "f805ad3aa4ada290458c1e0deadbe132fbbdea4e",
+    "example_dir": "reference_examples/text_classification"
+  },
+  "paired_comparator_campaign": "mh-forge-search-20261215",
+  "independent_variable": "Validation feedback exposed to proposer: aggregate dataset scorecards (mh-forge-search-20261215) vs. live CES EvalTable row-level diffs against fewshot_all + Agent Lens validation span telemetry (mh-ces-trace-20261216).",
+  "solver": {
+    "provider": "CoreWeave Forge Inference (https://api.inference.wandb.ai/v1)",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt": "Reasoning: medium",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "harmony_channel_parser": true,
+    "pricing_usd_per_1m_tokens": {
+      "input": 0.03,
+      "output": 0.17
+    }
+  },
+  "proposer": {
+    "provider": "CoreWeave Forge Inference (https://api.inference.wandb.ai/v1)",
+    "model": "zai-org/GLM-5.3",
+    "temperature": 0.2,
+    "max_tokens": 32768,
+    "reasoning_effort": "low",
+    "iterations": 2,
+    "candidates_per_iteration": 3,
+    "total_proposed_candidates": 6,
+    "pricing_usd_per_1m_tokens": {
+      "input": 0.60,
+      "output": 2.20
+    }
+  },
+  "invariants_and_gates": {
+    "search_split": "validation_only (USPTO=30, Symptom2Disease=50, LawBench=50; total=130)",
+    "max_injected_context_chars": 30000,
+    "max_llm_calls_in_learn_from_batch": 0,
+    "max_llm_calls_in_predict": 1,
+    "forbidden_dataset_terms": [
+      "uspto",
+      "smiles",
+      "reactant",
+      "retrosynthesis",
+      "symptom2disease",
+      "symptom_diagnosis",
+      "diagnosis",
+      "disease",
+      "lawbench",
+      "crime_prediction",
+      "罪名",
+      "finer",
+      "xbrl",
+      "gaap",
+      "edgar"
+    ],
+    "selection_rule": "Highest equal-dataset macro validation accuracy across (USPTO, Symptom2Disease, LawBench); tie-break by lower mean prompt chars then earlier candidate index."
+  },
+  "canonical_wrapper_controls": [
+    "no_memory (0 demonstrations, 1 call/task)",
+    "fewshot_5 (up to 5 shuffled demonstrations, 1 call/task)",
+    "fewshot_all (shuffled demonstrations up to 30,000 chars, 1 call/task)",
+    "mh_score_only (stratified_contrastive frozen from mh-forge-search-20261215, 1 call/task)",
+    "mh_ces_trace (frozen validation winner from mh-ces-trace-20261216, 1 call/task)",
+    "fewshot_stop3_else5 (3-then-2 conditional majority vote over fewshot_all)",
+    "fewshot_parallel5 (5-call parallel majority vote over fewshot_all)"
+  ],
+  "estimators": {
+    "bootstrap_draws": 10000,
+    "seed": 20261216,
+    "mce_weighting": "equal_dataset_macro",
+    "missingness": "failed_or_empty_attempts_scored_zero_with_unknown_usage_bounded_separately"
+  },
+  "telemetry_and_public_destination": {
+    "private_val_ces_project": "wandb/mh-forge-preflight-20261110",
+    "public_project": "wandb/meta-harness-forge-controls",
+    "eval_table_backend": "ces",
+    "agent_lens_otlp": "https://trace.wandb.ai",
+    "visibility": "USER_READ",
+    "mce_text_redacted_in_public_tables": true,
+    "finer_sec_edgar_public_text": true
+  }
+}

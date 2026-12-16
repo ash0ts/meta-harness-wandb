@@ -1,0 +1,110 @@
+{
+  "exported_utc": "2026-12-16T18:39:58.501542+00:00",
+  "entity": "wandb",
+  "project": "meta-harness-forge-controls",
+  "scope_id": "UHJvamVjdEludGVybmFsSWQ6NDU2NTE3Njk=",
+  "snapshot_id": "mh-forge-ces-20261216",
+  "workspace_url": "https://forge.coreweave.com/wandb/meta-harness-forge-controls?nw=1p2w46hiwuf",
+  "workspace_wandb_url": "https://forge.coreweave.com/wandb/meta-harness-forge-controls?nw=1p2w46hiwuf",
+  "runs": [
+    {
+      "run_id": "mh20261216-01-direct-0shot",
+      "display_name": "1 \u00b7 Zero-shot direct (1 call)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-01-direct-0shot",
+      "finer_ces_version_id": "01a28026-9f6f-7b24-bead-24159edadccc",
+      "mce_ces_version_id": "01a28026-a62a-7624-87f0-dd103506a4b0"
+    },
+    {
+      "run_id": "mh20261216-02-fewshot-5",
+      "display_name": "2 \u00b7 5-example context (1 call)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-02-fewshot-5",
+      "finer_ces_version_id": "01a28026-b862-7bf2-add3-5cb9997f3e87",
+      "mce_ces_version_id": "01a28026-be77-7512-9a99-44c6bb8a690a"
+    },
+    {
+      "run_id": "mh20261216-03-fewshot-30k",
+      "display_name": "3 \u00b7 30k-char pool (fewshot_all, 1 call)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-03-fewshot-30k",
+      "finer_ces_version_id": "01a28026-ce6a-7545-a932-fddb01e11946",
+      "mce_ces_version_id": "01a28026-d41a-74a2-877c-aae63a505b69"
+    },
+    {
+      "run_id": "mh20261216-04-mh-score-only",
+      "display_name": "4 \u00b7 Meta-Harness: scorecard-only (1 call)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-04-mh-score-only",
+      "finer_ces_version_id": "01a28026-e59d-7f23-98d2-88733e182ae9",
+      "mce_ces_version_id": "01a28026-eb26-78c3-87a1-0db89ae3cd9e"
+    },
+    {
+      "run_id": "mh20261216-05-mh-ces-trace",
+      "display_name": "5 \u00b7 Meta-Harness: CES + Agent Lens (coverage_fill_retrieval)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-05-mh-ces-trace",
+      "finer_ces_version_id": "01a28026-fc33-70e8-9421-4e1c702e7f33",
+      "mce_ces_version_id": "01a28027-01e6-75be-8d87-5eb4d125cc06"
+    },
+    {
+      "run_id": "mh20261216-06-adaptive-3then2",
+      "display_name": "6 \u00b7 Adaptive vote: 3-then-2 (30k pool)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-06-adaptive-3then2",
+      "finer_ces_version_id": "01a28027-1347-729e-9d04-fe1a5d105e2c",
+      "mce_ces_version_id": "01a28027-194f-7ebe-a319-91175677bce0"
+    },
+    {
+      "run_id": "mh20261216-07-parallel-vote5",
+      "display_name": "7 \u00b7 Parallel 5-vote (30k pool)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mh20261216-07-parallel-vote5",
+      "finer_ces_version_id": "01a28027-32c2-7d5c-a999-0c7333972f75",
+      "mce_ces_version_id": "01a28027-3924-7909-b127-dedbb7075e7b"
+    }
+  ],
+  "conversations": [
+    {
+      "role": "proposer_ces-trace_iter_1",
+      "conversation_id": "mh-ces-trace-20261216-iter-1",
+      "trace_id": "7b685e4666d2ea59de9634719531b771",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-ces-trace-20261216-iter-1"
+    },
+    {
+      "role": "proposer_ces-trace_iter_2",
+      "conversation_id": "mh-ces-trace-20261216-iter-2",
+      "trace_id": "ce803f39e119fa4185703fda6f5a5cce",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-ces-trace-20261216-iter-2"
+    },
+    {
+      "role": "proposer_score-only_iter_1",
+      "conversation_id": "mh-score-only-20261216-iter-1",
+      "trace_id": "3ef5f48cc9903d04d14f5adca408c1de",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-score-only-20261216-iter-1"
+    },
+    {
+      "role": "proposer_score-only_iter_2",
+      "conversation_id": "mh-score-only-20261216-iter-2",
+      "trace_id": "4ae3a768701c34bbcc26ce740596bf91",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-score-only-20261216-iter-2"
+    },
+    {
+      "role": "finer_30k-pool-fewshot-all",
+      "conversation_id": "mh-finer-20261216-30k-pool-fewshot-all-b00",
+      "trace_id": "a1d319a18aa716edf890c4862c66735f",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-finer-20261216-30k-pool-fewshot-all-b00"
+    },
+    {
+      "role": "finer_mh-scorecard-only",
+      "conversation_id": "mh-finer-20261216-mh-scorecard-only-b00",
+      "trace_id": "dedf07bf82c52978b8e692f2e9e569b6",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-finer-20261216-mh-scorecard-only-b00"
+    },
+    {
+      "role": "finer_mh-ces-trace-coverage_fill_retrieval",
+      "conversation_id": "mh-finer-20261216-mh-ces-trace-coverage-fill-r-b00",
+      "trace_id": "8454237d1034846369fa04fd2b66ec88",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-finer-20261216-mh-ces-trace-coverage-fill-r-b00"
+    },
+    {
+      "role": "finer_adaptive_stop3_else5",
+      "conversation_id": "mh-finer-20261216-adaptive-stop3-else5-b00",
+      "trace_id": "9d29d63e2dfc0ad36c70605a23b412e1",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-finer-20261216-adaptive-stop3-else5-b00"
+    }
+  ]
+}

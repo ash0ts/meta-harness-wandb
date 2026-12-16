@@ -219,3 +219,5 @@ jobs/
 experimental/harbor_meta_harness/datasets/
 showcase/forge_search_20261215/state/
 showcase/forge_search_20261215/results/report_panel_grid.json
+showcase/forge_ces_trace_20261216/state/
+showcase/forge_ces_trace_20261216/results/report_panel_grid.json
