@@ -1,0 +1,19 @@
+{
+  "campaign_id": "mh-clean-ab-multiseed-20261216",
+  "title": "Unconfounded Multi-Seed (K=3) A/B Study of Scorecard-Only vs. CES EvalTables + Agent Lens Diagnostics in Meta-Harness",
+  "solver_model": "openai/gpt-oss-120b",
+  "solver_temperature": 0.0,
+  "proposer_model": "zai-org/GLM-5.3",
+  "proposer_temperature": 0.7,
+  "seeds_per_arm": [1, 2, 3],
+  "rounds_per_seed": 2,
+  "candidates_per_round": 3,
+  "max_memory_chars": 30000,
+  "design_guarantees": [
+    "Identical neutral PROPOSER_SYSTEM_PROMPT across both arms (zero mention of CJK/Unicode/ASCII/regexes/n-grams/TF-IDF/small-k caps/100+ label pools).",
+    "Arm A (scorecard_only) sees only scalar validation accuracy per anonymized dataset (Dataset_1..3) and macro-accuracy.",
+    "Arm B (ces_agent_lens) sees the same scorecard plus raw CoreWeave Evaluations (CES eval-table-ces) validation row diffs and raw Agent Lens solver span metrics (prompt_chars, tokens, latency_s, empty_output_spans) with zero hand-computed script or label-topology hints.",
+    "All 6 seed winners (3 per arm) are pre-committed strictly by validation macro-accuracy (tie-break: shorter mean prompt chars) before any held-out evaluation runs.",
+    "Zero train-test overlap across all held-out suites: MCE-412 (plus 411 deduplicated val-test check), FiNER-100 (200 train / 100 test, 139 SEC tags), and brand-new Banking77-200 (308 stratified train / 200 stratified test, 77 intents)."
+  ]
+}

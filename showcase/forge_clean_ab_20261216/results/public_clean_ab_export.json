@@ -1,0 +1,150 @@
+{
+  "exported_utc": "2026-12-16T22:19:35.785547+00:00",
+  "entity": "wandb",
+  "project": "meta-harness-forge-controls",
+  "scope_id": "UHJvamVjdEludGVybmFsSWQ6NDU2NTE3Njk=",
+  "snapshot_id": "mh-clean-k3-20261216",
+  "workspace_url": "https://forge.coreweave.com/wandb/meta-harness-forge-controls?nw=lbuqktyy7s9",
+  "workspace_wandb_url": "https://forge.coreweave.com/wandb/meta-harness-forge-controls?nw=lbuqktyy7s9",
+  "runs": [
+    {
+      "run_id": "mhk3-01-direct-0shot",
+      "display_name": "1 \u00b7 Zero-shot direct (no_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-01-direct-0shot"
+    },
+    {
+      "run_id": "mhk3-02-fewshot-5",
+      "display_name": "2 \u00b7 Shuffled 5-shot (fewshot_5)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-02-fewshot-5"
+    },
+    {
+      "run_id": "mhk3-03-fewshot-30k",
+      "display_name": "3 \u00b7 30k-char shuffle (fewshot_all)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-03-fewshot-30k"
+    },
+    {
+      "run_id": "mhk3-04-scorecard-s1",
+      "display_name": "4.1 \u00b7 Scorecard-only seed 1 (score_s1_r2_score_s2_r2_label_prototype_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-04-scorecard-s1"
+    },
+    {
+      "run_id": "mhk3-04-scorecard-s2",
+      "display_name": "4.2 \u00b7 Scorecard-only seed 2 (score_s2_r2_score_s2_r2_ngram_coverage_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-04-scorecard-s2"
+    },
+    {
+      "run_id": "mhk3-04-scorecard-s3",
+      "display_name": "4.3 \u00b7 Scorecard-only seed 3 (score_s3_r2_score_s3_r2_char_ngram_knn_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-04-scorecard-s3"
+    },
+    {
+      "run_id": "mhk3-05-ces-lens-s1",
+      "display_name": "5.1 \u00b7 EvalTables + Agent Lens seed 1 (ces_a_s1_r1_cluster_prototype_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-05-ces-lens-s1"
+    },
+    {
+      "run_id": "mhk3-05-ces-lens-s2",
+      "display_name": "5.2 \u00b7 EvalTables + Agent Lens seed 2 (ces_a_s2_r2_ces_a_s2_r2_ngram_retrieval_memory)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-05-ces-lens-s2"
+    },
+    {
+      "run_id": "mhk3-05-ces-lens-s3",
+      "display_name": "5.3 \u00b7 EvalTables + Agent Lens seed 3 (ces_a_s3_r2_ces_a_s3_r2_ngram_tfidf_retrieval_me)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-05-ces-lens-s3"
+    },
+    {
+      "run_id": "mhk3-04b-rule-scorecard-k1",
+      "display_name": "4b \u00b7 Rule + Scorecard K=1 (stratified_contrastive)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-04b-rule-scorecard-k1"
+    },
+    {
+      "run_id": "mhk3-05b-rule-trace-k1",
+      "display_name": "5b \u00b7 Rule + EvalTables + Lens K=1 (coverage_fill_retrieval)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-05b-rule-trace-k1"
+    },
+    {
+      "run_id": "mhk3-06-adaptive-3then2",
+      "display_name": "6 \u00b7 Adaptive vote 3-then-2 (fewshot_stop3_else5)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-06-adaptive-3then2"
+    },
+    {
+      "run_id": "mhk3-07-parallel-vote5",
+      "display_name": "7 \u00b7 Parallel 5-vote (fewshot_parallel5)",
+      "url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/runs/mhk3-07-parallel-vote5"
+    }
+  ],
+  "conversations": [
+    {
+      "role": "proposer_ces-lens_s1_r1",
+      "conversation_id": "mh-clean-ces-lens-s1-r1",
+      "trace_id": "26739a5a45230e33803ef524bf9e9fd8",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s1-r1"
+    },
+    {
+      "role": "proposer_ces-lens_s1_r2",
+      "conversation_id": "mh-clean-ces-lens-s1-r2",
+      "trace_id": "a58e39c9dfbe7010ff4d0c22c7595325",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s1-r2"
+    },
+    {
+      "role": "proposer_ces-lens_s2_r1",
+      "conversation_id": "mh-clean-ces-lens-s2-r1",
+      "trace_id": "637963965d16fe219fb572e6686a2d50",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s2-r1"
+    },
+    {
+      "role": "proposer_ces-lens_s2_r2",
+      "conversation_id": "mh-clean-ces-lens-s2-r2",
+      "trace_id": "e76591b373a15de48538d77c784235a9",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s2-r2"
+    },
+    {
+      "role": "proposer_ces-lens_s3_r1",
+      "conversation_id": "mh-clean-ces-lens-s3-r1",
+      "trace_id": "cd9d80424f3e0d5f463d0e8846a0c833",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s3-r1"
+    },
+    {
+      "role": "proposer_ces-lens_s3_r2",
+      "conversation_id": "mh-clean-ces-lens-s3-r2",
+      "trace_id": "3fd67df8e028f46c7e4b9c3dc7c7f88d",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-ces-lens-s3-r2"
+    },
+    {
+      "role": "proposer_scorecard_s1_r1",
+      "conversation_id": "mh-clean-scorecard-s1-r1",
+      "trace_id": "564ad184b3e64073596dbc6df04e600b",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s1-r1"
+    },
+    {
+      "role": "proposer_scorecard_s1_r2",
+      "conversation_id": "mh-clean-scorecard-s1-r2",
+      "trace_id": "63c7a7845e61788bf4ebdb334ced09d0",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s1-r2"
+    },
+    {
+      "role": "proposer_scorecard_s2_r1",
+      "conversation_id": "mh-clean-scorecard-s2-r1",
+      "trace_id": "d87e2c17683a7559a49c81d31e3c86a6",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s2-r1"
+    },
+    {
+      "role": "proposer_scorecard_s2_r2",
+      "conversation_id": "mh-clean-scorecard-s2-r2",
+      "trace_id": "7facbd06baffaf4b85908f3ebb5b056d",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s2-r2"
+    },
+    {
+      "role": "proposer_scorecard_s3_r1",
+      "conversation_id": "mh-clean-scorecard-s3-r1",
+      "trace_id": "0176f3e45e0ec8e4fcd6046a9a7746a3",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s3-r1"
+    },
+    {
+      "role": "proposer_scorecard_s3_r2",
+      "conversation_id": "mh-clean-scorecard-s3-r2",
+      "trace_id": "76dbbcd535fb0e8f0c9b2c01ed6210f1",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-clean-scorecard-s3-r2"
+    }
+  ]
+}

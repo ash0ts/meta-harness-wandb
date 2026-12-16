@@ -1,0 +1,1147 @@
+{
+  "schema": "mh-clean-ab-multiseed-20261216-v1",
+  "completed_utc": "2026-12-16T22:02:48.319309+00:00",
+  "contract_sha256": "6ecb762849ed2739fb3405fed4afdf6b7880b116fc3d934c396813e6a6593de1",
+  "split_overlap_audit": {
+    "USPTO": {
+      "n_train": 50,
+      "n_val": 30,
+      "n_test": 100,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "Symptom2Disease": {
+      "n_train": 200,
+      "n_val": 50,
+      "n_test": 212,
+      "train_test_overlap": 0,
+      "val_test_overlap": 1
+    },
+    "LawBench": {
+      "n_train": 200,
+      "n_val": 50,
+      "n_test": 100,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "FiNER": {
+      "n_train": 200,
+      "n_test": 100,
+      "train_test_overlap": 0
+    },
+    "Banking77": {
+      "n_train": 308,
+      "n_test": 200,
+      "train_test_overlap": 0
+    }
+  },
+  "baselines": {
+    "no_memory": {
+      "val_macro_percent": 25.78,
+      "mce_412_macro_percent": 27.54,
+      "mce_by_dataset_percent": {
+        "USPTO": 11.0,
+        "Symptom2Disease": 64.62,
+        "LawBench": 7.0
+      },
+      "finer_100_percent": 58.0,
+      "banking77_200_percent": 83.0,
+      "banking77_mean_prompt_chars": 2315.7
+    },
+    "fewshot_5": {
+      "val_macro_percent": 33.78,
+      "mce_412_macro_percent": 34.55,
+      "mce_by_dataset_percent": {
+        "USPTO": 10.0,
+        "Symptom2Disease": 72.64,
+        "LawBench": 21.0
+      },
+      "finer_100_percent": 59.0,
+      "banking77_200_percent": 82.0,
+      "banking77_mean_prompt_chars": 2774.9
+    },
+    "fewshot_all": {
+      "val_macro_percent": 43.33,
+      "mce_412_macro_percent": 45.11,
+      "mce_by_dataset_percent": {
+        "USPTO": 19.0,
+        "Symptom2Disease": 86.32,
+        "LawBench": 30.0
+      },
+      "finer_100_percent": 74.0,
+      "banking77_200_percent": 88.5,
+      "banking77_mean_prompt_chars": 28259.7
+    }
+  },
+  "arms": {
+    "scorecard_only": {
+      "seeds": [
+        {
+          "seed": 1,
+          "winner": "score_s1_r2_score_s2_r2_label_prototype_memory",
+          "val_macro_percent": 45.11,
+          "mce_412_macro_percent": 46.56,
+          "mce_411_dedup_macro_percent": 46.54,
+          "mce_by_dataset_percent": {
+            "USPTO": 13.0,
+            "Symptom2Disease": 88.68,
+            "LawBench": 38.0
+          },
+          "mce_mean_prompt_chars": 18189.5,
+          "mce_cost_usd": 0.1729,
+          "finer_100_percent": 71.0,
+          "finer_mean_prompt_chars": 16554.0,
+          "finer_cost_usd": 0.0184,
+          "banking77_200_percent": 88.0,
+          "banking77_mean_prompt_chars": 20113.5,
+          "banking77_cost_usd": 0.0411
+        },
+        {
+          "seed": 2,
+          "winner": "score_s2_r2_score_s2_r2_ngram_coverage_memory",
+          "val_macro_percent": 47.33,
+          "mce_412_macro_percent": 44.64,
+          "mce_411_dedup_macro_percent": 44.61,
+          "mce_by_dataset_percent": {
+            "USPTO": 17.0,
+            "Symptom2Disease": 84.91,
+            "LawBench": 32.0
+          },
+          "mce_mean_prompt_chars": 8929.2,
+          "mce_cost_usd": 0.1075,
+          "finer_100_percent": 67.0,
+          "finer_mean_prompt_chars": 17384.6,
+          "finer_cost_usd": 0.0183,
+          "banking77_200_percent": 85.0,
+          "banking77_mean_prompt_chars": 4576.9,
+          "banking77_cost_usd": 0.0134
+        },
+        {
+          "seed": 3,
+          "winner": "score_s3_r2_score_s3_r2_char_ngram_knn_memory",
+          "val_macro_percent": 50.22,
+          "mce_412_macro_percent": 45.86,
+          "mce_411_dedup_macro_percent": 45.84,
+          "mce_by_dataset_percent": {
+            "USPTO": 19.0,
+            "Symptom2Disease": 90.57,
+            "LawBench": 28.0
+          },
+          "mce_mean_prompt_chars": 3859.9,
+          "mce_cost_usd": 0.076,
+          "finer_100_percent": 72.0,
+          "finer_mean_prompt_chars": 11023.9,
+          "finer_cost_usd": 0.0137,
+          "banking77_200_percent": 86.0,
+          "banking77_mean_prompt_chars": 3295.4,
+          "banking77_cost_usd": 0.0126
+        }
+      ],
+      "k3_mean_val_percent": 47.55,
+      "k3_sd_val_percent": 2.56,
+      "k3_mean_mce_412_percent": 45.69,
+      "k3_sd_mce_412_percent": 0.97,
+      "k3_mean_mce_411_dedup_percent": 45.66,
+      "k3_mean_finer_100_percent": 70.0,
+      "k3_sd_finer_100_percent": 2.65,
+      "k3_mean_banking77_200_percent": 86.33,
+      "k3_sd_banking77_200_percent": 1.53
+    },
+    "ces_agent_lens": {
+      "seeds": [
+        {
+          "seed": 1,
+          "winner": "ces_a_s1_r1_cluster_prototype_memory",
+          "val_macro_percent": 43.78,
+          "mce_412_macro_percent": 42.01,
+          "mce_411_dedup_macro_percent": 41.98,
+          "mce_by_dataset_percent": {
+            "USPTO": 19.0,
+            "Symptom2Disease": 83.02,
+            "LawBench": 24.0
+          },
+          "mce_mean_prompt_chars": 7991.0,
+          "mce_cost_usd": 0.1069,
+          "finer_100_percent": 70.0,
+          "finer_mean_prompt_chars": 20412.6,
+          "finer_cost_usd": 0.0209,
+          "banking77_200_percent": 83.5,
+          "banking77_mean_prompt_chars": 3859.3,
+          "banking77_cost_usd": 0.0126
+        },
+        {
+          "seed": 2,
+          "winner": "ces_a_s2_r2_ces_a_s2_r2_ngram_retrieval_memory",
+          "val_macro_percent": 49.56,
+          "mce_412_macro_percent": 45.38,
+          "mce_411_dedup_macro_percent": 45.37,
+          "mce_by_dataset_percent": {
+            "USPTO": 19.0,
+            "Symptom2Disease": 89.15,
+            "LawBench": 28.0
+          },
+          "mce_mean_prompt_chars": 6473.2,
+          "mce_cost_usd": 0.0893,
+          "finer_100_percent": 66.0,
+          "finer_mean_prompt_chars": 17660.0,
+          "finer_cost_usd": 0.0192,
+          "banking77_200_percent": 84.0,
+          "banking77_mean_prompt_chars": 4455.4,
+          "banking77_cost_usd": 0.0131
+        },
+        {
+          "seed": 3,
+          "winner": "ces_a_s3_r2_ces_a_s3_r2_ngram_tfidf_retrieval_me",
+          "val_macro_percent": 46.67,
+          "mce_412_macro_percent": 49.42,
+          "mce_411_dedup_macro_percent": 49.4,
+          "mce_by_dataset_percent": {
+            "USPTO": 22.0,
+            "Symptom2Disease": 87.26,
+            "LawBench": 39.0
+          },
+          "mce_mean_prompt_chars": 6792.7,
+          "mce_cost_usd": 0.09,
+          "finer_100_percent": 66.0,
+          "finer_mean_prompt_chars": 20418.1,
+          "finer_cost_usd": 0.0206,
+          "banking77_200_percent": 82.5,
+          "banking77_mean_prompt_chars": 4957.0,
+          "banking77_cost_usd": 0.0138
+        }
+      ],
+      "k3_mean_val_percent": 46.67,
+      "k3_sd_val_percent": 2.89,
+      "k3_mean_mce_412_percent": 45.6,
+      "k3_sd_mce_412_percent": 3.71,
+      "k3_mean_mce_411_dedup_percent": 45.58,
+      "k3_mean_finer_100_percent": 67.33,
+      "k3_sd_finer_100_percent": 2.31,
+      "k3_mean_banking77_200_percent": 83.33,
+      "k3_sd_banking77_200_percent": 0.76
+    }
+  },
+  "k3_paired_comparisons": {
+    "mce_412_ces_minus_scorecard": {
+      "arm_a_k_seed_mean_percent": 45.6,
+      "arm_b_k_seed_mean_percent": 45.68,
+      "delta_pp": -0.08,
+      "ci95_pp": [
+        -2.11,
+        2.06
+      ]
+    },
+    "mce_411_dedup_ces_minus_scorecard": {
+      "arm_a_k_seed_mean_percent": 45.58,
+      "arm_b_k_seed_mean_percent": 45.66,
+      "delta_pp": -0.08,
+      "ci95_pp": [
+        -2.12,
+        2.05
+      ]
+    },
+    "mce_412_ces_minus_fewshot_all": {
+      "arm_a_k_seed_mean_percent": 45.6,
+      "arm_b_k_seed_mean_percent": 45.11,
+      "delta_pp": 0.5,
+      "ci95_pp": [
+        -2.52,
+        3.52
+      ]
+    },
+    "mce_412_scorecard_minus_fewshot_all": {
+      "arm_a_k_seed_mean_percent": 45.68,
+      "arm_b_k_seed_mean_percent": 45.11,
+      "delta_pp": 0.58,
+      "ci95_pp": [
+        -2.18,
+        3.4
+      ]
+    },
+    "finer_100_ces_minus_scorecard": {
+      "arm_a_k_seed_mean_percent": 67.33,
+      "arm_b_k_seed_mean_percent": 70.0,
+      "delta_pp": -2.67,
+      "ci95_pp": [
+        -6.33,
+        0.67
+      ]
+    },
+    "finer_100_ces_minus_fewshot_all": {
+      "arm_a_k_seed_mean_percent": 67.33,
+      "arm_b_k_seed_mean_percent": 74.0,
+      "delta_pp": -6.67,
+      "ci95_pp": [
+        -12.0,
+        -1.67
+      ]
+    },
+    "banking77_200_ces_minus_scorecard": {
+      "arm_a_k_seed_mean_percent": 83.33,
+      "arm_b_k_seed_mean_percent": 86.33,
+      "delta_pp": -3.0,
+      "ci95_pp": [
+        -5.5,
+        -0.5
+      ]
+    },
+    "banking77_200_ces_minus_fewshot_all": {
+      "arm_a_k_seed_mean_percent": 83.33,
+      "arm_b_k_seed_mean_percent": 88.5,
+      "delta_pp": -5.17,
+      "ci95_pp": [
+        -8.83,
+        -1.67
+      ]
+    },
+    "banking77_200_fewshot_all_minus_fewshot_5": {
+      "mean_a_percent": 88.5,
+      "mean_b_percent": 82.0,
+      "delta_pp": 6.5,
+      "ci95_pp": [
+        2.5,
+        10.5
+      ],
+      "paired_counts": {
+        "gain": 15,
+        "loss": 2,
+        "both_correct": 162,
+        "both_wrong": 21
+      }
+    },
+    "banking77_200_coverage_fill_minus_unconfounded_ces": {
+      "arm_a_k_seed_mean_percent": 89.0,
+      "arm_b_k_seed_mean_percent": 83.33,
+      "delta_pp": 5.67,
+      "ci95_pp": [
+        2.17,
+        9.33
+      ]
+    }
+  },
+  "trajectories": {
+    "scorecard_only_seed1": {
+      "arm": "scorecard_only",
+      "seed": 1,
+      "candidates": [
+        {
+          "system": "score_s1_r1_retrieval_knn_memory",
+          "raw_name": "retrieval_knn_memory",
+          "round": 1,
+          "code_sha256": "ad01f33ea41ef075",
+          "val_macro_percent": 44.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 86.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 86.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 9313.8
+        },
+        {
+          "system": "score_s1_r1_label_constraint_memory",
+          "raw_name": "label_constraint_memory",
+          "round": 1,
+          "code_sha256": "df228956db9ad026",
+          "val_macro_percent": 38.67,
+          "val_by_dataset": {
+            "Dataset_1": 10.0,
+            "Dataset_2": 74.0,
+            "Dataset_3": 32.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 10.0,
+            "Symptom2Disease": 74.0,
+            "LawBench": 32.0
+          },
+          "mean_prompt_chars": 16064.4
+        },
+        {
+          "system": "score_s1_r1_keyword_hint_memory",
+          "raw_name": "keyword_hint_memory",
+          "round": 1,
+          "code_sha256": "49ff11ec1df5f2bf",
+          "val_macro_percent": 37.56,
+          "val_by_dataset": {
+            "Dataset_1": 26.67,
+            "Dataset_2": 72.0,
+            "Dataset_3": 14.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 26.67,
+            "Symptom2Disease": 72.0,
+            "LawBench": 14.0
+          },
+          "mean_prompt_chars": 5493.1
+        },
+        {
+          "system": "score_s1_r2_score_s2_r2_tfidf_retrieval_memory",
+          "raw_name": "score_s2_r2_tfidf_retrieval_memory",
+          "round": 2,
+          "code_sha256": "770b916f770c284c",
+          "val_macro_percent": 38.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 82.0,
+            "Dataset_3": 12.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 82.0,
+            "LawBench": 12.0
+          },
+          "mean_prompt_chars": 4217.8
+        },
+        {
+          "system": "score_s1_r2_score_s2_r2_label_prototype_memory",
+          "raw_name": "score_s2_r2_label_prototype_memory",
+          "round": 2,
+          "code_sha256": "b18bdaa50e324fcf",
+          "val_macro_percent": 45.11,
+          "val_by_dataset": {
+            "Dataset_1": 13.33,
+            "Dataset_2": 84.0,
+            "Dataset_3": 38.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 13.33,
+            "Symptom2Disease": 84.0,
+            "LawBench": 38.0
+          },
+          "mean_prompt_chars": 18185.5
+        },
+        {
+          "system": "score_s1_r2_score_s2_r2_char_ngram_memory",
+          "raw_name": "score_s2_r2_char_ngram_memory",
+          "round": 2,
+          "code_sha256": "e8f4fd6d7f769e9f",
+          "val_macro_percent": 40.44,
+          "val_by_dataset": {
+            "Dataset_1": 23.33,
+            "Dataset_2": 80.0,
+            "Dataset_3": 18.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 23.33,
+            "Symptom2Disease": 80.0,
+            "LawBench": 18.0
+          },
+          "mean_prompt_chars": 8782.5
+        }
+      ],
+      "precommitted_winner": {
+        "system": "score_s1_r2_score_s2_r2_label_prototype_memory",
+        "raw_name": "score_s2_r2_label_prototype_memory",
+        "round": 2,
+        "code_sha256": "b18bdaa50e324fcf",
+        "val_macro_percent": 45.11,
+        "val_by_dataset": {
+          "Dataset_1": 13.33,
+          "Dataset_2": 84.0,
+          "Dataset_3": 38.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 13.33,
+          "Symptom2Disease": 84.0,
+          "LawBench": 38.0
+        },
+        "mean_prompt_chars": 18185.5
+      }
+    },
+    "ces_agent_lens_seed1": {
+      "arm": "ces_agent_lens",
+      "seed": 1,
+      "candidates": [
+        {
+          "system": "ces_a_s1_r1_cluster_prototype_memory",
+          "raw_name": "cluster_prototype_memory",
+          "round": 1,
+          "code_sha256": "a63a37b289ddbabf",
+          "val_macro_percent": 43.78,
+          "val_by_dataset": {
+            "Dataset_1": 23.33,
+            "Dataset_2": 82.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 23.33,
+            "Symptom2Disease": 82.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 7913.4
+        },
+        {
+          "system": "ces_a_s1_r1_retrieval_label_prior_memory",
+          "raw_name": "retrieval_label_prior_memory",
+          "round": 1,
+          "code_sha256": "ff79265053549cfb",
+          "val_macro_percent": 42.44,
+          "val_by_dataset": {
+            "Dataset_1": 13.33,
+            "Dataset_2": 86.0,
+            "Dataset_3": 28.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 13.33,
+            "Symptom2Disease": 86.0,
+            "LawBench": 28.0
+          },
+          "mean_prompt_chars": 10104.0
+        },
+        {
+          "system": "ces_a_s1_r1_label_medoid_memory",
+          "raw_name": "label_medoid_memory",
+          "round": 1,
+          "code_sha256": "d8ba0d72331708c4",
+          "val_macro_percent": 39.33,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 72.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 72.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 12910.4
+        },
+        {
+          "system": "ces_a_s1_r2_ces_a_s2_r2_tfidf_knn_label_vocab_me",
+          "raw_name": "ces_a_s2_r2_tfidf_knn_label_vocab_memory",
+          "round": 2,
+          "code_sha256": "753304eb7d4be88c",
+          "val_macro_percent": 38.44,
+          "val_by_dataset": {
+            "Dataset_1": 3.33,
+            "Dataset_2": 82.0,
+            "Dataset_3": 30.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 3.33,
+            "Symptom2Disease": 82.0,
+            "LawBench": 30.0
+          },
+          "mean_prompt_chars": 6798.8
+        },
+        {
+          "system": "ces_a_s1_r2_ces_a_s2_r2_ngram_label_prototype_me",
+          "raw_name": "ces_a_s2_r2_ngram_label_prototype_memory",
+          "round": 2,
+          "code_sha256": "b6e82d186a77ba0f",
+          "val_macro_percent": 43.33,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 82.0,
+            "Dataset_3": 28.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 82.0,
+            "LawBench": 28.0
+          },
+          "mean_prompt_chars": 21477.1
+        },
+        {
+          "system": "ces_a_s1_r2_ces_a_s2_r2_bm25_label_vote_memory",
+          "raw_name": "ces_a_s2_r2_bm25_label_vote_memory",
+          "round": 2,
+          "code_sha256": "87d1c28af6dc36b9",
+          "val_macro_percent": 40.22,
+          "val_by_dataset": {
+            "Dataset_1": 16.67,
+            "Dataset_2": 86.0,
+            "Dataset_3": 18.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 16.67,
+            "Symptom2Disease": 86.0,
+            "LawBench": 18.0
+          },
+          "mean_prompt_chars": 4596.9
+        }
+      ],
+      "precommitted_winner": {
+        "system": "ces_a_s1_r1_cluster_prototype_memory",
+        "raw_name": "cluster_prototype_memory",
+        "round": 1,
+        "code_sha256": "a63a37b289ddbabf",
+        "val_macro_percent": 43.78,
+        "val_by_dataset": {
+          "Dataset_1": 23.33,
+          "Dataset_2": 82.0,
+          "Dataset_3": 26.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 23.33,
+          "Symptom2Disease": 82.0,
+          "LawBench": 26.0
+        },
+        "mean_prompt_chars": 7913.4
+      }
+    },
+    "scorecard_only_seed2": {
+      "arm": "scorecard_only",
+      "seed": 2,
+      "candidates": [
+        {
+          "system": "score_s2_r1_compress_balanced_memory",
+          "raw_name": "compress_balanced_memory",
+          "round": 1,
+          "code_sha256": "ca8ea696358fa307",
+          "val_macro_percent": 39.78,
+          "val_by_dataset": {
+            "Dataset_1": 13.33,
+            "Dataset_2": 80.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 13.33,
+            "Symptom2Disease": 80.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 24059.7
+        },
+        {
+          "system": "score_s2_r1_lexical_knn_memory",
+          "raw_name": "lexical_knn_memory",
+          "round": 1,
+          "code_sha256": "d95c2b0c77c5f679",
+          "val_macro_percent": 45.11,
+          "val_by_dataset": {
+            "Dataset_1": 23.33,
+            "Dataset_2": 92.0,
+            "Dataset_3": 20.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 23.33,
+            "Symptom2Disease": 92.0,
+            "LawBench": 20.0
+          },
+          "mean_prompt_chars": 10407.7
+        },
+        {
+          "system": "score_s2_r1_answer_prototype_memory",
+          "raw_name": "answer_prototype_memory",
+          "round": 1,
+          "code_sha256": "636198141efad4a1",
+          "val_macro_percent": 39.11,
+          "val_by_dataset": {
+            "Dataset_1": 13.33,
+            "Dataset_2": 76.0,
+            "Dataset_3": 28.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 13.33,
+            "Symptom2Disease": 76.0,
+            "LawBench": 28.0
+          },
+          "mean_prompt_chars": 22178.7
+        },
+        {
+          "system": "score_s2_r2_score_s2_r2_tfidf_centroid_memory",
+          "raw_name": "score_s2_r2_tfidf_centroid_memory",
+          "round": 2,
+          "code_sha256": "80796f8f0c010826",
+          "val_macro_percent": 43.33,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 78.0,
+            "Dataset_3": 32.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 78.0,
+            "LawBench": 32.0
+          },
+          "mean_prompt_chars": 6337.2
+        },
+        {
+          "system": "score_s2_r2_score_s2_r2_class_signature_memory",
+          "raw_name": "score_s2_r2_class_signature_memory",
+          "round": 2,
+          "code_sha256": "3aea3a202c7db28a",
+          "val_macro_percent": 42.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 80.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 80.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 18227.2
+        },
+        {
+          "system": "score_s2_r2_score_s2_r2_ngram_coverage_memory",
+          "raw_name": "score_s2_r2_ngram_coverage_memory",
+          "round": 2,
+          "code_sha256": "8ff96ea84cc7743b",
+          "val_macro_percent": 47.33,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 84.0,
+            "Dataset_3": 38.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 84.0,
+            "LawBench": 38.0
+          },
+          "mean_prompt_chars": 8695.2
+        }
+      ],
+      "precommitted_winner": {
+        "system": "score_s2_r2_score_s2_r2_ngram_coverage_memory",
+        "raw_name": "score_s2_r2_ngram_coverage_memory",
+        "round": 2,
+        "code_sha256": "8ff96ea84cc7743b",
+        "val_macro_percent": 47.33,
+        "val_by_dataset": {
+          "Dataset_1": 20.0,
+          "Dataset_2": 84.0,
+          "Dataset_3": 38.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 20.0,
+          "Symptom2Disease": 84.0,
+          "LawBench": 38.0
+        },
+        "mean_prompt_chars": 8695.2
+      }
+    },
+    "ces_agent_lens_seed2": {
+      "arm": "ces_agent_lens",
+      "seed": 2,
+      "candidates": [
+        {
+          "system": "ces_a_s2_r1_canonical_label_memory",
+          "raw_name": "canonical_label_memory",
+          "round": 1,
+          "code_sha256": "6923e12d39130ef8",
+          "val_macro_percent": 33.33,
+          "val_by_dataset": {
+            "Dataset_1": 0.0,
+            "Dataset_2": 68.0,
+            "Dataset_3": 32.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 0.0,
+            "Symptom2Disease": 68.0,
+            "LawBench": 32.0
+          },
+          "mean_prompt_chars": 15007.7
+        },
+        {
+          "system": "ces_a_s2_r1_knex_retrieval_memory",
+          "raw_name": "knex_retrieval_memory",
+          "round": 1,
+          "code_sha256": "bef2bde2ac847382",
+          "val_macro_percent": 42.22,
+          "val_by_dataset": {
+            "Dataset_1": 16.67,
+            "Dataset_2": 80.0,
+            "Dataset_3": 30.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 16.67,
+            "Symptom2Disease": 80.0,
+            "LawBench": 30.0
+          },
+          "mean_prompt_chars": 8284.9
+        },
+        {
+          "system": "ces_a_s2_r1_label_centroid_memory",
+          "raw_name": "label_centroid_memory",
+          "round": 1,
+          "code_sha256": "8c9b55836350ecbf",
+          "val_macro_percent": 37.78,
+          "val_by_dataset": {
+            "Dataset_1": 23.33,
+            "Dataset_2": 74.0,
+            "Dataset_3": 16.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 23.33,
+            "Symptom2Disease": 74.0,
+            "LawBench": 16.0
+          },
+          "mean_prompt_chars": 17413.4
+        },
+        {
+          "system": "ces_a_s2_r2_ces_a_s2_r2_ngram_retrieval_memory",
+          "raw_name": "ces_a_s2_r2_ngram_retrieval_memory",
+          "round": 2,
+          "code_sha256": "aaa0ed188c6eb9db",
+          "val_macro_percent": 49.56,
+          "val_by_dataset": {
+            "Dataset_1": 26.67,
+            "Dataset_2": 88.0,
+            "Dataset_3": 34.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 26.67,
+            "Symptom2Disease": 88.0,
+            "LawBench": 34.0
+          },
+          "mean_prompt_chars": 6417.3
+        },
+        {
+          "system": "ces_a_s2_r2_ces_a_s2_r2_label_balanced_memory",
+          "raw_name": "ces_a_s2_r2_label_balanced_memory",
+          "round": 2,
+          "code_sha256": "bce3a3d3ca5c972a",
+          "val_macro_percent": 43.11,
+          "val_by_dataset": {
+            "Dataset_1": 23.33,
+            "Dataset_2": 80.0,
+            "Dataset_3": 26.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 23.33,
+            "Symptom2Disease": 80.0,
+            "LawBench": 26.0
+          },
+          "mean_prompt_chars": 18311.1
+        },
+        {
+          "system": "ces_a_s2_r2_ces_a_s2_r2_label_profile_memory",
+          "raw_name": "ces_a_s2_r2_label_profile_memory",
+          "round": 2,
+          "code_sha256": "67dd0b8e39763204",
+          "val_macro_percent": 33.78,
+          "val_by_dataset": {
+            "Dataset_1": 13.33,
+            "Dataset_2": 78.0,
+            "Dataset_3": 10.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 13.33,
+            "Symptom2Disease": 78.0,
+            "LawBench": 10.0
+          },
+          "mean_prompt_chars": 3957.0
+        }
+      ],
+      "precommitted_winner": {
+        "system": "ces_a_s2_r2_ces_a_s2_r2_ngram_retrieval_memory",
+        "raw_name": "ces_a_s2_r2_ngram_retrieval_memory",
+        "round": 2,
+        "code_sha256": "aaa0ed188c6eb9db",
+        "val_macro_percent": 49.56,
+        "val_by_dataset": {
+          "Dataset_1": 26.67,
+          "Dataset_2": 88.0,
+          "Dataset_3": 34.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 26.67,
+          "Symptom2Disease": 88.0,
+          "LawBench": 34.0
+        },
+        "mean_prompt_chars": 6417.3
+      }
+    },
+    "scorecard_only_seed3": {
+      "arm": "scorecard_only",
+      "seed": 3,
+      "candidates": [
+        {
+          "system": "score_s3_r1_tfidf_similarity_memory",
+          "raw_name": "tfidf_similarity_memory",
+          "round": 1,
+          "code_sha256": "2561d1318c6be2d1",
+          "val_macro_percent": 43.56,
+          "val_by_dataset": {
+            "Dataset_1": 16.67,
+            "Dataset_2": 84.0,
+            "Dataset_3": 30.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 16.67,
+            "Symptom2Disease": 84.0,
+            "LawBench": 30.0
+          },
+          "mean_prompt_chars": 6441.0
+        },
+        {
+          "system": "score_s3_r1_class_prototype_memory",
+          "raw_name": "class_prototype_memory",
+          "round": 1,
+          "code_sha256": "ad51f90ccd074635",
+          "val_macro_percent": 38.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 72.0,
+            "Dataset_3": 22.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 72.0,
+            "LawBench": 22.0
+          },
+          "mean_prompt_chars": 13689.4
+        },
+        {
+          "system": "score_s3_r1_keyword_label_memory",
+          "raw_name": "keyword_label_memory",
+          "round": 1,
+          "code_sha256": "4199ab86f9c9afe4",
+          "val_macro_percent": 36.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 70.0,
+            "Dataset_3": 18.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 70.0,
+            "LawBench": 18.0
+          },
+          "mean_prompt_chars": 4032.6
+        },
+        {
+          "system": "score_s3_r2_score_s3_r2_bm25_retrieval_memory",
+          "raw_name": "score_s3_r2_bm25_retrieval_memory",
+          "round": 2,
+          "code_sha256": "abd3e9054451e9c3",
+          "val_macro_percent": 42.67,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 88.0,
+            "Dataset_3": 20.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 88.0,
+            "LawBench": 20.0
+          },
+          "mean_prompt_chars": 9903.8
+        },
+        {
+          "system": "score_s3_r2_score_s3_r2_char_ngram_knn_memory",
+          "raw_name": "score_s3_r2_char_ngram_knn_memory",
+          "round": 2,
+          "code_sha256": "70f2071cec82b1be",
+          "val_macro_percent": 50.22,
+          "val_by_dataset": {
+            "Dataset_1": 26.67,
+            "Dataset_2": 90.0,
+            "Dataset_3": 34.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 26.67,
+            "Symptom2Disease": 90.0,
+            "LawBench": 34.0
+          },
+          "mean_prompt_chars": 3907.5
+        },
+        {
+          "system": "score_s3_r2_score_s3_r2_discriminative_term_memo",
+          "raw_name": "score_s3_r2_discriminative_term_memory",
+          "round": 2,
+          "code_sha256": "e7f5313d31e126c2",
+          "val_macro_percent": 42.89,
+          "val_by_dataset": {
+            "Dataset_1": 26.67,
+            "Dataset_2": 74.0,
+            "Dataset_3": 28.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 26.67,
+            "Symptom2Disease": 74.0,
+            "LawBench": 28.0
+          },
+          "mean_prompt_chars": 18159.1
+        }
+      ],
+      "precommitted_winner": {
+        "system": "score_s3_r2_score_s3_r2_char_ngram_knn_memory",
+        "raw_name": "score_s3_r2_char_ngram_knn_memory",
+        "round": 2,
+        "code_sha256": "70f2071cec82b1be",
+        "val_macro_percent": 50.22,
+        "val_by_dataset": {
+          "Dataset_1": 26.67,
+          "Dataset_2": 90.0,
+          "Dataset_3": 34.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 26.67,
+          "Symptom2Disease": 90.0,
+          "LawBench": 34.0
+        },
+        "mean_prompt_chars": 3907.5
+      }
+    },
+    "ces_agent_lens_seed3": {
+      "arm": "ces_agent_lens",
+      "seed": 3,
+      "candidates": [
+        {
+          "system": "ces_a_s3_r1_knn_token_retrieval_memory",
+          "raw_name": "knn_token_retrieval_memory",
+          "round": 1,
+          "code_sha256": "415de10eea36aad8",
+          "val_macro_percent": 43.33,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 86.0,
+            "Dataset_3": 24.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 86.0,
+            "LawBench": 24.0
+          },
+          "mean_prompt_chars": 4267.7
+        },
+        {
+          "system": "ces_a_s3_r1_label_prototype_memory",
+          "raw_name": "label_prototype_memory",
+          "round": 1,
+          "code_sha256": "a366594d8429af7c",
+          "val_macro_percent": 42.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 72.0,
+            "Dataset_3": 34.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 72.0,
+            "LawBench": 34.0
+          },
+          "mean_prompt_chars": 14384.7
+        },
+        {
+          "system": "ces_a_s3_r1_diversity_cluster_memory",
+          "raw_name": "diversity_cluster_memory",
+          "round": 1,
+          "code_sha256": "bdcca62d24ef78ca",
+          "val_macro_percent": 32.0,
+          "val_by_dataset": {
+            "Dataset_1": 10.0,
+            "Dataset_2": 72.0,
+            "Dataset_3": 14.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 10.0,
+            "Symptom2Disease": 72.0,
+            "LawBench": 14.0
+          },
+          "mean_prompt_chars": 15775.4
+        },
+        {
+          "system": "ces_a_s3_r2_ces_a_s3_r2_ngram_tfidf_retrieval_me",
+          "raw_name": "ces_a_s3_r2_ngram_tfidf_retrieval_memory",
+          "round": 2,
+          "code_sha256": "5656c9932e6d2fea",
+          "val_macro_percent": 46.67,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 88.0,
+            "Dataset_3": 32.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 88.0,
+            "LawBench": 32.0
+          },
+          "mean_prompt_chars": 6844.8
+        },
+        {
+          "system": "ces_a_s3_r2_ces_a_s3_r2_label_balanced_knn_memor",
+          "raw_name": "ces_a_s3_r2_label_balanced_knn_memory",
+          "round": 2,
+          "code_sha256": "eaca05bcdc9446d7",
+          "val_macro_percent": 46.67,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 84.0,
+            "Dataset_3": 36.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 84.0,
+            "LawBench": 36.0
+          },
+          "mean_prompt_chars": 18959.9
+        },
+        {
+          "system": "ces_a_s3_r2_ces_a_s3_r2_bm25_prior_memory",
+          "raw_name": "ces_a_s3_r2_bm25_prior_memory",
+          "round": 2,
+          "code_sha256": "74bb4eba1ff4b28b",
+          "val_macro_percent": 42.0,
+          "val_by_dataset": {
+            "Dataset_1": 20.0,
+            "Dataset_2": 70.0,
+            "Dataset_3": 36.0
+          },
+          "val_by_real_dataset": {
+            "USPTO": 20.0,
+            "Symptom2Disease": 70.0,
+            "LawBench": 36.0
+          },
+          "mean_prompt_chars": 9494.0
+        }
+      ],
+      "precommitted_winner": {
+        "system": "ces_a_s3_r2_ces_a_s3_r2_ngram_tfidf_retrieval_me",
+        "raw_name": "ces_a_s3_r2_ngram_tfidf_retrieval_memory",
+        "round": 2,
+        "code_sha256": "5656c9932e6d2fea",
+        "val_macro_percent": 46.67,
+        "val_by_dataset": {
+          "Dataset_1": 20.0,
+          "Dataset_2": 88.0,
+          "Dataset_3": 32.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 20.0,
+          "Symptom2Disease": 88.0,
+          "LawBench": 32.0
+        },
+        "mean_prompt_chars": 6844.8
+      }
+    }
+  },
+  "rule_guided_k1_comparators": {
+    "stratified_contrastive": {
+      "mce_412_macro_percent": 43.4214,
+      "mce_by_dataset_percent": {
+        "USPTO": 19.0,
+        "Symptom2Disease": 87.2642,
+        "LawBench": 24.0
+      },
+      "mce_mean_prompt_chars": 16786.4,
+      "finer_100_percent": 68.0,
+      "finer_mean_prompt_chars": 20680.2,
+      "banking77_200_percent": 88.5,
+      "banking77_mean_prompt_chars": 17473.8,
+      "banking77_cost_usd": 0.0358
+    },
+    "coverage_fill_retrieval": {
+      "note": "Rule-guided prompt (explicit non-ASCII + 100+ label + 30k budget-fill invariants) + CES EvalTables + Agent Lens (K=1)",
+      "mce_412_macro_percent": 48.9119,
+      "mce_by_dataset_percent": {
+        "USPTO": 17.0,
+        "Symptom2Disease": 87.7358,
+        "LawBench": 42.0
+      },
+      "mce_mean_prompt_chars": 23760.4,
+      "finer_100_percent": 74.0,
+      "finer_mean_prompt_chars": 36498.2,
+      "banking77_200_percent": 89.0,
+      "banking77_mean_prompt_chars": 28415.7,
+      "banking77_cost_usd": 0.0516
+    }
+  }
+}
