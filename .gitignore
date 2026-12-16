@@ -217,3 +217,5 @@ reference_examples/text_classification/data/**/*.pyc
 reference_examples/terminal_bench_2/offline_experience/
 jobs/
 experimental/harbor_meta_harness/datasets/
+showcase/forge_search_20261215/state/
+showcase/forge_search_20261215/results/report_panel_grid.json

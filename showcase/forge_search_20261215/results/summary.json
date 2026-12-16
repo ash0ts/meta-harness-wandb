@@ -1,0 +1,376 @@
+{
+  "schema": "mhforge.search-results/1",
+  "campaign": "mh-forge-search-20261215",
+  "contract_sha256": "927a28c78aea147303075159c2279744e7d57d7c0caf04c2aaccbebc98a1d26e",
+  "completed_utc": "2026-12-15T18:15:53.992080+00:00",
+  "validation_search": {
+    "tasks": {
+      "USPTO": 30,
+      "Symptom2Disease": 50,
+      "LawBench": 50,
+      "total": 130
+    },
+    "evolution_rows": [
+      {
+        "iteration": 0,
+        "system": "no_memory",
+        "axis": "baseline",
+        "hypothesis": "Upstream baseline comparator",
+        "val_macro_percent": 24.67,
+        "val_by_dataset": {
+          "Dataset_1": 10.0,
+          "Dataset_2": 60.0,
+          "Dataset_3": 4.0
+        },
+        "mean_prompt_chars": 1158.1
+      },
+      {
+        "iteration": 0,
+        "system": "fewshot_all",
+        "axis": "baseline",
+        "hypothesis": "Upstream baseline comparator",
+        "val_macro_percent": 42.22,
+        "val_by_dataset": {
+          "Dataset_1": 16.67,
+          "Dataset_2": 82.0,
+          "Dataset_3": 28.0
+        },
+        "mean_prompt_chars": 23845.0
+      },
+      {
+        "iteration": 1,
+        "system": "bm25_similar_last",
+        "axis": "exploitation",
+        "hypothesis": "Retrieving lexically similar training examples via BM25 and ordering them most-similar-last improves accuracy over random few-shot sampling.",
+        "code_sha256": "beb8dd50f713132dd303b57a347598dad4cea126bcdd394854ee55c708e35b0d",
+        "val_macro_percent": 40.22,
+        "val_by_dataset": {
+          "Dataset_1": 16.67,
+          "Dataset_2": 86.0,
+          "Dataset_3": 18.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 16.67,
+          "Symptom2Disease": 86.0,
+          "LawBench": 18.0
+        },
+        "mean_prompt_chars": 12634.0
+      },
+      {
+        "iteration": 1,
+        "system": "label_inventory_contract",
+        "axis": "exploitation",
+        "hypothesis": "Injecting the observed label inventory with explicit format rules and post-hoc constraining predictions to that inventory reduces out-of-vocabulary and format errors.",
+        "code_sha256": "41a7c7d3ce2b3cab01c0b48eb6c5b68a63b5a9901d9d2ed4215b48e87c5d338c",
+        "val_macro_percent": 39.11,
+        "val_by_dataset": {
+          "Dataset_1": 13.33,
+          "Dataset_2": 74.0,
+          "Dataset_3": 30.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 13.33,
+          "Symptom2Disease": 74.0,
+          "LawBench": 30.0
+        },
+        "mean_prompt_chars": 14526.4
+      },
+      {
+        "iteration": 1,
+        "system": "stratified_contrastive",
+        "axis": "exploration",
+        "hypothesis": "Selecting nearest examples per distinct label plus contrastive hard-neighbor pairs with different labels improves boundary discrimination over unstructured few-shot sampling.",
+        "code_sha256": "2dced926c81e7cc2727b7d377c4b402a77d33c3101c4e6cd6336fce0cadd99ca",
+        "val_macro_percent": 47.56,
+        "val_by_dataset": {
+          "Dataset_1": 26.67,
+          "Dataset_2": 80.0,
+          "Dataset_3": 36.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 26.67,
+          "Symptom2Disease": 80.0,
+          "LawBench": 36.0
+        },
+        "mean_prompt_chars": 16782.5
+      },
+      {
+        "iteration": 2,
+        "system": "char_ngram_tfidf_recency",
+        "axis": "exploitation",
+        "hypothesis": "Combining character 3-gram and word TF-IDF similarity retrieval with most-similar-last ordering captures surface/structural similarity better than word-only BM25, improving hard datasets.",
+        "code_sha256": "78d1ce3c36803168fd8f1318efeeeea0f4eb4981499faf4f21549ae8164c4af3",
+        "val_macro_percent": 44.0,
+        "val_by_dataset": {
+          "Dataset_1": 20.0,
+          "Dataset_2": 82.0,
+          "Dataset_3": 30.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 20.0,
+          "Symptom2Disease": 82.0,
+          "LawBench": 30.0
+        },
+        "mean_prompt_chars": 12554.2
+      },
+      {
+        "iteration": 2,
+        "system": "label_signature_cooccurrence",
+        "axis": "exploration",
+        "hypothesis": "Injecting per-label discriminative cue-token signatures and multi-label-aware instructions increases recall of secondary labels, reducing false negatives on multi-label datasets.",
+        "code_sha256": "e6bf942669982c5fc48a83a3c8f133608ea604c12390437b44ce74636aafc412",
+        "val_macro_percent": 46.44,
+        "val_by_dataset": {
+          "Dataset_1": 23.33,
+          "Dataset_2": 88.0,
+          "Dataset_3": 28.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 23.33,
+          "Symptom2Disease": 88.0,
+          "LawBench": 28.0
+        },
+        "mean_prompt_chars": 8406.1
+      },
+      {
+        "iteration": 2,
+        "system": "structural_contract_memory",
+        "axis": "exploitation",
+        "hypothesis": "Retrieving demonstrations matched on structural profile (length, digit/punctuation density) plus lexical overlap, combined with an explicit observed-vocabulary output contract and post-hoc normalization, reduces format drift and out-of-vocabulary predictions.",
+        "code_sha256": "f0e528633a1e68e3dba0a8898636d9876265b84849ee8bc68161215c6854de88",
+        "val_macro_percent": 36.89,
+        "val_by_dataset": {
+          "Dataset_1": 6.67,
+          "Dataset_2": 80.0,
+          "Dataset_3": 24.0
+        },
+        "val_by_real_dataset": {
+          "USPTO": 6.67,
+          "Symptom2Disease": 80.0,
+          "LawBench": 24.0
+        },
+        "mean_prompt_chars": 11770.1
+      }
+    ],
+    "selected_candidate": {
+      "iteration": 1,
+      "system": "stratified_contrastive",
+      "axis": "exploration",
+      "hypothesis": "Selecting nearest examples per distinct label plus contrastive hard-neighbor pairs with different labels improves boundary discrimination over unstructured few-shot sampling.",
+      "code_sha256": "2dced926c81e7cc2727b7d377c4b402a77d33c3101c4e6cd6336fce0cadd99ca",
+      "val_macro_percent": 47.56,
+      "val_by_dataset": {
+        "Dataset_1": 26.67,
+        "Dataset_2": 80.0,
+        "Dataset_3": 36.0
+      },
+      "val_by_real_dataset": {
+        "USPTO": 26.67,
+        "Symptom2Disease": 80.0,
+        "LawBench": 36.0
+      },
+      "mean_prompt_chars": 16782.5
+    }
+  },
+  "mce_412_test": {
+    "arms": {
+      "no_memory": {
+        "macro_accuracy_percent": 27.5409,
+        "per_dataset_percent": {
+          "USPTO": 11.0,
+          "Symptom2Disease": 64.6226,
+          "LawBench": 7.0
+        },
+        "total_cost_usd": 0.054752,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 1158.2
+      },
+      "fewshot_all": {
+        "macro_accuracy_percent": 45.1069,
+        "per_dataset_percent": {
+          "USPTO": 19.0,
+          "Symptom2Disease": 86.3208,
+          "LawBench": 30.0
+        },
+        "total_cost_usd": 0.188291,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 23744.6
+      },
+      "stratified_contrastive": {
+        "macro_accuracy_percent": 43.4214,
+        "per_dataset_percent": {
+          "USPTO": 19.0,
+          "Symptom2Disease": 87.2642,
+          "LawBench": 24.0
+        },
+        "total_cost_usd": 0.161481,
+        "total_unknown_upper_usd": 0.0,
+        "mean_prompt_chars": 16786.4
+      }
+    },
+    "comparisons": {
+      "selected_minus_fewshot_all": {
+        "delta_pp": -1.6855,
+        "ci95_pp": [
+          -5.1761,
+          1.7862
+        ],
+        "paired_counts": {
+          "gain": 18,
+          "loss": 22,
+          "both_correct": 210,
+          "both_wrong": 162
+        }
+      },
+      "selected_minus_no_memory": {
+        "delta_pp": 15.8805,
+        "ci95_pp": [
+          12.0566,
+          19.8994
+        ],
+        "paired_counts": {
+          "gain": 82,
+          "loss": 9,
+          "both_correct": 146,
+          "both_wrong": 175
+        }
+      },
+      "fewshot_all_minus_no_memory": {
+        "delta_pp": 17.566,
+        "ci95_pp": [
+          13.6981,
+          21.6855
+        ],
+        "paired_counts": {
+          "gain": 83,
+          "loss": 6,
+          "both_correct": 149,
+          "both_wrong": 174
+        }
+      }
+    }
+  },
+  "finer_100_untouched_transfer": {
+    "arms": {
+      "no_memory": {
+        "accuracy_percent": 58.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.011226,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.6055,
+        "mean_prompt_chars": 7074.6
+      },
+      "fewshot_all": {
+        "accuracy_percent": 74.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.034581,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 6.7736,
+        "mean_prompt_chars": 36905.2
+      },
+      "fewshot_stop3_else5": {
+        "accuracy_percent": 72.0,
+        "calls_per_task": 3.22,
+        "early_stops": 89,
+        "early_stopped_wrong": 19,
+        "cost_usd": 0.113071,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 6.2339,
+        "latency_p95_s": 32.3334
+      },
+      "fewshot_parallel5": {
+        "accuracy_percent": 71.0,
+        "calls_per_task": 5.0,
+        "cost_usd": 0.171758,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.0941,
+        "latency_p95_s": 18.3494
+      },
+      "stratified_contrastive": {
+        "accuracy_percent": 68.0,
+        "calls_per_task": 1.0,
+        "cost_usd": 0.023271,
+        "unknown_upper_usd": 0.0,
+        "latency_p50_s": 7.9924,
+        "mean_prompt_chars": 20680.2
+      }
+    },
+    "comparisons": {
+      "selected_minus_fewshot_all": {
+        "delta_pp": -6.0,
+        "ci95_pp": [
+          -12.0,
+          0.0
+        ],
+        "paired_counts": {
+          "gain": 2,
+          "loss": 8,
+          "both_correct": 66,
+          "both_wrong": 24
+        }
+      },
+      "selected_minus_parallel5": {
+        "delta_pp": -3.0,
+        "ci95_pp": [
+          -10.0,
+          3.0
+        ],
+        "paired_counts": {
+          "gain": 4,
+          "loss": 7,
+          "both_correct": 64,
+          "both_wrong": 25
+        }
+      },
+      "selected_minus_stop3_else5": {
+        "delta_pp": -4.0,
+        "ci95_pp": [
+          -11.0,
+          3.0
+        ],
+        "paired_counts": {
+          "gain": 4,
+          "loss": 8,
+          "both_correct": 64,
+          "both_wrong": 24
+        }
+      },
+      "parallel5_minus_fewshot_all": {
+        "delta_pp": -3.0,
+        "ci95_pp": [
+          -8.0,
+          1.0
+        ],
+        "paired_counts": {
+          "gain": 1,
+          "loss": 4,
+          "both_correct": 70,
+          "both_wrong": 25
+        }
+      },
+      "stop3_else5_minus_parallel5": {
+        "delta_pp": 1.0,
+        "ci95_pp": [
+          -2.0,
+          5.0
+        ],
+        "paired_counts": {
+          "gain": 2,
+          "loss": 1,
+          "both_correct": 70,
+          "both_wrong": 27
+        }
+      }
+    }
+  },
+  "ledger": {
+    "attempts_by_status": {
+      "complete": 3418,
+      "bounded_unknown": 11
+    },
+    "solver_observed_usd": 1.15361,
+    "proposer_observed_usd": 0.21632,
+    "total_observed_usd": 1.36993,
+    "total_unknown_upper_usd": 0.036501
+  }
+}

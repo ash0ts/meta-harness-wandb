@@ -1,0 +1,13 @@
+{
+  "project": "wandb/meta-harness-forge-controls",
+  "project_info": {
+    "id": "UHJvamVjdDp2MTptZXRhLWhhcm5lc3MtZm9yZ2UtY29udHJvbHM6d2FuZGI=",
+    "name": "meta-harness-forge-controls",
+    "access": "USER_READ"
+  },
+  "wandb": {
+    "workspace_url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls?nw=mcdukwp9ne1",
+    "compare_evaluations_url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls/weave/compare-evaluations?evaluationCallIds=%5B%2201a27af0-acf2-70ca-b05c-60039202cbe1%22%2C%2201a27af0-c5c8-73b5-9379-aa5abf519f29%22%2C%2201a27af0-daf4-7086-88c9-9b595b456e45%22%2C%2201a27af0-f29c-7942-8fd1-99fd97618dab%22%2C%2201a27af1-0203-741e-9598-75d82bb5ee9b%22%5D",
+    "panel_grid_saved": "results/report_panel_grid.json"
+  }
+}

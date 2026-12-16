@@ -1,0 +1,113 @@
+{
+  "schema": "mhforge.search-contract/1",
+  "campaign": "mh-forge-search-20261215",
+  "created_utc": "2026-12-15T16:55:00Z",
+  "question": "Against measured context-size (30k-char few-shot), fixed-5 voting, and 3-then-2 adaptive early-stopping controls, does a validation-only Meta-Harness proposer agent (GLM-5.3 on Forge Inference, traced in Agent Lens) discover a single-call MemorySystem that improves accuracy on the 412-task MCE test suite and transfers zero-touch to untouched FiNER (100 SEC EDGAR XBRL tasks) without extra solver calls?",
+  "upstream": {
+    "repo": "https://github.com/stanford-iris-lab/meta-harness",
+    "commit": "f805ad3aa4ada290458c1e0deadbe132fbbdea4e",
+    "example_dir": "reference_examples/text_classification"
+  },
+  "solver": {
+    "provider": "CoreWeave Forge Inference (https://api.inference.wandb.ai/v1)",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt": "Reasoning: medium",
+    "temperature": 0.0,
+    "max_tokens": 16384,
+    "harmony_channel_parser": true,
+    "pricing_usd_per_1m_tokens": {
+      "input": 0.03,
+      "output": 0.17
+    }
+  },
+  "proposer": {
+    "provider": "CoreWeave Forge Inference (https://api.inference.wandb.ai/v1)",
+    "model": "zai-org/GLM-5.3",
+    "temperature": 0.2,
+    "max_tokens": 32768,
+    "reasoning_effort": "low",
+    "iterations": 2,
+    "candidates_per_iteration": 3,
+    "total_proposed_candidates": 6,
+    "pricing_usd_per_1m_tokens": {
+      "input": 0.60,
+      "output": 2.20
+    }
+  },
+  "amendments": [
+    {
+      "amended_utc": "2026-12-15T17:10:30Z",
+      "reason": "GLM-5.3 default unbounded reasoning hit finish_reason=length at 16,384 tokens on proposer.iter1.s2 before proposing any candidate. Raised proposer max_tokens to 32,768 with reasoning_effort=low and one-candidate-per-turn tool calls. Zero candidates or test splits had been evaluated; solver settings and Phase 0 validation baselines are unchanged."
+    }
+  ],
+  "invariants_and_gates": {
+    "search_split": "validation_only (USPTO=30, Symptom2Disease=50, LawBench=50; total=130)",
+    "max_injected_context_chars": 30000,
+    "max_llm_calls_in_learn_from_batch": 0,
+    "max_llm_calls_in_predict": 1,
+    "forbidden_dataset_terms": [
+      "uspto",
+      "smiles",
+      "reactant",
+      "retrosynthesis",
+      "symptom2disease",
+      "symptom_diagnosis",
+      "diagnosis",
+      "disease",
+      "lawbench",
+      "crime_prediction",
+      "罪名",
+      "finer",
+      "xbrl",
+      "gaap",
+      "edgar"
+    ],
+    "selection_rule": "Highest equal-dataset macro validation accuracy across (USPTO, Symptom2Disease, LawBench); tie-break by lower mean prompt chars then earlier candidate index."
+  },
+  "final_evaluations": {
+    "mce_in_distribution_test": {
+      "datasets": {
+        "USPTO": 100,
+        "Symptom2Disease": 212,
+        "LawBench": 100
+      },
+      "total_tasks": 412,
+      "holdout_note": "Proposer never sees MCE test inputs or labels; MCE test outcomes were previously inspected during the Nov 10-11 baseline and voting control studies.",
+      "arms": [
+        "no_memory_1call",
+        "fewshot_all_1call",
+        "selected_meta_harness_1call"
+      ],
+      "cross_cohort_comparators": [
+        "mh-engineering-e-20261110 (0/5/all context; 1/3/5 fixed-temp voting)",
+        "mh-adaptive-c-20261111 (parallel5 vs stop3_else5 across 3,296 live decisions)"
+      ]
+    },
+    "finer_untouched_transfer_test": {
+      "dataset": "FiNER (US SEC EDGAR 10-K/10-Q XBRL tag classification, Loukas et al. ACL 2022)",
+      "train_examples_for_memory": 200,
+      "test_tasks": 100,
+      "holdout_note": "Zero FiNER train, validation, or test examples were inspected in prior campaigns or exposed during Meta-Harness proposer search.",
+      "public_text_clearance": true,
+      "arms": [
+        "no_memory_1call",
+        "fewshot_all_1call",
+        "fewshot_stop3_else5",
+        "fewshot_parallel5",
+        "selected_meta_harness_1call"
+      ]
+    }
+  },
+  "estimators": {
+    "bootstrap_draws": 10000,
+    "seed": 20261215,
+    "mce_weighting": "equal_dataset_macro",
+    "missingness": "failed_or_empty_attempts_scored_zero_with_unknown_usage_bounded_separately"
+  },
+  "public_destination": {
+    "wandb_project": "wandb/meta-harness-forge-controls",
+    "visibility": "USER_READ",
+    "mce_text_redacted": true,
+    "finer_sec_edgar_public_text": true
+  }
+}
