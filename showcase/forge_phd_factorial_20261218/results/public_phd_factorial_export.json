@@ -1,0 +1,300 @@
+{
+  "exported_utc": "2026-12-19T11:54:57.329605+00:00",
+  "entity": "wandb",
+  "project": "meta-harness-forge-controls",
+  "scope_id": "UHJvamVjdEludGVybmFsSWQ6NDU2NTE3Njk=",
+  "snapshot_id": "mh-k6-24run-20261218",
+  "workspace_url": "https://forge.coreweave.com/wandb/wandb/meta-harness-forge-controls?nw=sqx08s772o0",
+  "runs_logged": 39,
+  "ces_evaltable_versions_verified": 99,
+  "conversations": [
+    {
+      "role": "proposer_acc_s1_r1",
+      "conversation_id": "mh-k6-acc-s1-r1",
+      "trace_id": "107ce70a9df1d92cb9234032402f9a94",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s1-r1"
+    },
+    {
+      "role": "proposer_acc_s1_r2",
+      "conversation_id": "mh-k6-acc-s1-r2",
+      "trace_id": "777126c7ca8c3638035f9f07f2c924db",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s1-r2"
+    },
+    {
+      "role": "proposer_acc_s2_r1",
+      "conversation_id": "mh-k6-acc-s2-r1",
+      "trace_id": "dfc641bdced922f54b932afaa04d1b28",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s2-r1"
+    },
+    {
+      "role": "proposer_acc_s2_r2",
+      "conversation_id": "mh-k6-acc-s2-r2",
+      "trace_id": "d857dd65e4d295fc68e065e77b5a2ffe",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s2-r2"
+    },
+    {
+      "role": "proposer_acc_s3_r1",
+      "conversation_id": "mh-k6-acc-s3-r1",
+      "trace_id": "fa0fa9956fded332a48e7a6aa6a5fab8",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s3-r1"
+    },
+    {
+      "role": "proposer_acc_s3_r2",
+      "conversation_id": "mh-k6-acc-s3-r2",
+      "trace_id": "1a1a42452cf29eafbb6c5bc401794bb0",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s3-r2"
+    },
+    {
+      "role": "proposer_acc_s4_r1",
+      "conversation_id": "mh-k6-acc-s4-r1",
+      "trace_id": "dd011912b5d5ddb50aedadb6f19502b6",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s4-r1"
+    },
+    {
+      "role": "proposer_acc_s4_r2",
+      "conversation_id": "mh-k6-acc-s4-r2",
+      "trace_id": "95bdefbfea029b5a71e4eea70caf66f0",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s4-r2"
+    },
+    {
+      "role": "proposer_acc_s5_r1",
+      "conversation_id": "mh-k6-acc-s5-r1",
+      "trace_id": "ae95010460c7b125fb6ff060c2f90998",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s5-r1"
+    },
+    {
+      "role": "proposer_acc_s5_r2",
+      "conversation_id": "mh-k6-acc-s5-r2",
+      "trace_id": "809c4ac0f800710661888360df306dec",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s5-r2"
+    },
+    {
+      "role": "proposer_acc_s6_r1",
+      "conversation_id": "mh-k6-acc-s6-r1",
+      "trace_id": "c5ac6ec0a6d08fd03a4ae0b8b914c9e5",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s6-r1"
+    },
+    {
+      "role": "proposer_acc_s6_r2",
+      "conversation_id": "mh-k6-acc-s6-r2",
+      "trace_id": "cef80d6bc7b649e32719b2b7808091b8",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-acc-s6-r2"
+    },
+    {
+      "role": "proposer_evaltables_s1_r1",
+      "conversation_id": "mh-k6-evaltables-s1-r1",
+      "trace_id": "dc9ee368d1cb278f4a61a3de8cfdd734",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s1-r1"
+    },
+    {
+      "role": "proposer_evaltables_s1_r2",
+      "conversation_id": "mh-k6-evaltables-s1-r2",
+      "trace_id": "a94434ceecda62c961d3cbb4624a1201",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s1-r2"
+    },
+    {
+      "role": "proposer_evaltables_s2_r1",
+      "conversation_id": "mh-k6-evaltables-s2-r1",
+      "trace_id": "f501a646a3062cc30b93df4ba0908685",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s2-r1"
+    },
+    {
+      "role": "proposer_evaltables_s2_r2",
+      "conversation_id": "mh-k6-evaltables-s2-r2",
+      "trace_id": "aaa1c3b68d9dd0de8f2cfc953390ba0b",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s2-r2"
+    },
+    {
+      "role": "proposer_evaltables_s3_r1",
+      "conversation_id": "mh-k6-evaltables-s3-r1",
+      "trace_id": "93e5222eb7f4bdf523f8acb454604542",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s3-r1"
+    },
+    {
+      "role": "proposer_evaltables_s3_r2",
+      "conversation_id": "mh-k6-evaltables-s3-r2",
+      "trace_id": "7158008a683b08ac4b2b67260125aecc",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s3-r2"
+    },
+    {
+      "role": "proposer_evaltables_s4_r1",
+      "conversation_id": "mh-k6-evaltables-s4-r1",
+      "trace_id": "4cb58c1b59c871083cb8b9c815d29f61",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s4-r1"
+    },
+    {
+      "role": "proposer_evaltables_s4_r2",
+      "conversation_id": "mh-k6-evaltables-s4-r2",
+      "trace_id": "f7c6c8ef67bb5f9efd0aaa010b14664f",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s4-r2"
+    },
+    {
+      "role": "proposer_evaltables_s5_r1",
+      "conversation_id": "mh-k6-evaltables-s5-r1",
+      "trace_id": "089c77bd32556a90b02e696a9e486f15",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s5-r1"
+    },
+    {
+      "role": "proposer_evaltables_s5_r2",
+      "conversation_id": "mh-k6-evaltables-s5-r2",
+      "trace_id": "533d30323186000629cda22c44458a3a",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s5-r2"
+    },
+    {
+      "role": "proposer_evaltables_s6_r1",
+      "conversation_id": "mh-k6-evaltables-s6-r1",
+      "trace_id": "d98ac70d3b44d62cd304416ce1e24778",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s6-r1"
+    },
+    {
+      "role": "proposer_evaltables_s6_r2",
+      "conversation_id": "mh-k6-evaltables-s6-r2",
+      "trace_id": "2483bccc14547e103e7ee35f4f818709",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-evaltables-s6-r2"
+    },
+    {
+      "role": "proposer_traces_s1_r1",
+      "conversation_id": "mh-k6-traces-s1-r1",
+      "trace_id": "89d0034bfa8929cd3ff310f2c4d76164",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s1-r1"
+    },
+    {
+      "role": "proposer_traces_s1_r2",
+      "conversation_id": "mh-k6-traces-s1-r2",
+      "trace_id": "114b48082a771ebd70f37e5765ede2a5",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s1-r2"
+    },
+    {
+      "role": "proposer_traces_s2_r1",
+      "conversation_id": "mh-k6-traces-s2-r1",
+      "trace_id": "bcfa715131be894bd7a25176d581bae8",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s2-r1"
+    },
+    {
+      "role": "proposer_traces_s2_r2",
+      "conversation_id": "mh-k6-traces-s2-r2",
+      "trace_id": "e7a3fd3e8b53126a07a6e55d4f60cc8c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s2-r2"
+    },
+    {
+      "role": "proposer_traces_s3_r1",
+      "conversation_id": "mh-k6-traces-s3-r1",
+      "trace_id": "c6b6acb9e5265a641526cba778b9102c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s3-r1"
+    },
+    {
+      "role": "proposer_traces_s3_r2",
+      "conversation_id": "mh-k6-traces-s3-r2",
+      "trace_id": "1123958a3724d979ad8e3a6e10e3f72c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s3-r2"
+    },
+    {
+      "role": "proposer_traces_s4_r1",
+      "conversation_id": "mh-k6-traces-s4-r1",
+      "trace_id": "a9f8fe45d0fda1f0382bda919ff01e7d",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s4-r1"
+    },
+    {
+      "role": "proposer_traces_s4_r2",
+      "conversation_id": "mh-k6-traces-s4-r2",
+      "trace_id": "0513217e11defac59d6dea12f73effda",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s4-r2"
+    },
+    {
+      "role": "proposer_traces_s5_r1",
+      "conversation_id": "mh-k6-traces-s5-r1",
+      "trace_id": "78c49770620c9e5081e9256de5c365a6",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s5-r1"
+    },
+    {
+      "role": "proposer_traces_s5_r2",
+      "conversation_id": "mh-k6-traces-s5-r2",
+      "trace_id": "0a544d3c40da2a4e3bcabdd817a040e5",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s5-r2"
+    },
+    {
+      "role": "proposer_traces_s6_r1",
+      "conversation_id": "mh-k6-traces-s6-r1",
+      "trace_id": "2eeaa195d43aa139aea6744fd6f013e6",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s6-r1"
+    },
+    {
+      "role": "proposer_traces_s6_r2",
+      "conversation_id": "mh-k6-traces-s6-r2",
+      "trace_id": "bea8b3eb46fc91c11f0265ae70ae9423",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-traces-s6-r2"
+    },
+    {
+      "role": "proposer_rule_s1_r1",
+      "conversation_id": "mh-k6-rule-s1-r1",
+      "trace_id": "779c94ba11e33fb3512bb14bb73f288f",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s1-r1"
+    },
+    {
+      "role": "proposer_rule_s1_r2",
+      "conversation_id": "mh-k6-rule-s1-r2",
+      "trace_id": "7fda2ae83944dfd3c9abd05542f52bdc",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s1-r2"
+    },
+    {
+      "role": "proposer_rule_s2_r1",
+      "conversation_id": "mh-k6-rule-s2-r1",
+      "trace_id": "afee353cfbf9082896c6a13a2339789f",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s2-r1"
+    },
+    {
+      "role": "proposer_rule_s2_r2",
+      "conversation_id": "mh-k6-rule-s2-r2",
+      "trace_id": "0325956e02d1ca9deabbbd706b1962ff",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s2-r2"
+    },
+    {
+      "role": "proposer_rule_s3_r1",
+      "conversation_id": "mh-k6-rule-s3-r1",
+      "trace_id": "29f4f7e2a926b1f2944f2d36087742ed",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s3-r1"
+    },
+    {
+      "role": "proposer_rule_s3_r2",
+      "conversation_id": "mh-k6-rule-s3-r2",
+      "trace_id": "973b9c7af34e5cfcb22a18ed3eb12e71",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s3-r2"
+    },
+    {
+      "role": "proposer_rule_s4_r1",
+      "conversation_id": "mh-k6-rule-s4-r1",
+      "trace_id": "ac4143aa4bf04062bc043c95452ef06c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s4-r1"
+    },
+    {
+      "role": "proposer_rule_s4_r2",
+      "conversation_id": "mh-k6-rule-s4-r2",
+      "trace_id": "50225ba9541eeb25f6ac58f5d612aa1c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s4-r2"
+    },
+    {
+      "role": "proposer_rule_s5_r1",
+      "conversation_id": "mh-k6-rule-s5-r1",
+      "trace_id": "01147776bdbb6fe78ff146e3b4e8fbcd",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s5-r1"
+    },
+    {
+      "role": "proposer_rule_s5_r2",
+      "conversation_id": "mh-k6-rule-s5-r2",
+      "trace_id": "483db102d5751f00cd23544545a62b7c",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s5-r2"
+    },
+    {
+      "role": "proposer_rule_s6_r1",
+      "conversation_id": "mh-k6-rule-s6-r1",
+      "trace_id": "08ddb2231e648055e4da82d797a393ec",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s6-r1"
+    },
+    {
+      "role": "proposer_rule_s6_r2",
+      "conversation_id": "mh-k6-rule-s6-r2",
+      "trace_id": "9f0d6175985884023272ab428ffadec4",
+      "url": "https://forge.coreweave.com/agent-lens/wandb/meta-harness-forge-controls/conversations/mh-k6-rule-s6-r2"
+    }
+  ]
+}

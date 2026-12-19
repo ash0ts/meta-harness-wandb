@@ -1,0 +1,44 @@
+{
+  "schema": "mh-phd-factorial-20261218-v1",
+  "created_utc": "2026-12-18T19:46:22.580556+00:00",
+  "solver_model": "openai/gpt-oss-120b",
+  "proposer_model": "zai-org/GLM-5.3",
+  "solver_temperature": 0.0,
+  "proposer_temperature": 0.7,
+  "seeds_per_arm": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "rounds_per_seed": [
+    1,
+    2
+  ],
+  "candidates_per_round": 3,
+  "arms": [
+    "scorecard_only",
+    "evaltables_only",
+    "ces_agent_lens",
+    "ces_lens_backfill_rule"
+  ],
+  "unhinted_arms_for_paired_backfill": [
+    "scorecard_only",
+    "evaltables_only",
+    "ces_agent_lens"
+  ],
+  "backfill_rule_line": "   - Context-budget backfill: after ranking retrieved examples for `predict(input)`, fill any remaining unused character budget up toward `MAX_CHARS = 30000` with additional training examples (prioritizing labels not yet represented in the prompt), skipping individual oversized examples that do not fit rather than terminating early.",
+  "wrapper_max_injected_chars": 29850,
+  "winner_selection_rule": "max val_macro_percent, tie-break min mean_prompt_chars (identical to forge_clean_ab_20261216)",
+  "preregistered_hypotheses": [
+    "H1: fewshot_all vs fewshot_5 on MCE-412, FiNER-100, Banking77-200 (stratified paired permutation + exact McNemar)",
+    "H2: Round-1 Unicode/char-ngram tokenizer adoption in row-level error arms (evaltables_only, ces_agent_lens) vs scorecard_only (exact Fisher)",
+    "H3: Algorithm-level pairwise accuracy across unhinted K=6 arms (exact seed-level permutation, Welch t, two-level nested bootstrap)",
+    "H4: Unhinted transfer deficit (N=18 unhinted winners vs fewshot_all on FiNER-100 and Banking77-200; seed-level one-sample t & Wilcoxon)",
+    "H5: Direct causal effect of BudgetBackfillWrapper (N=18 paired Wrapped - Raw on MCE-412, FiNER-100, Banking77-200; exact paired permutation + Wilcoxon)",
+    "H6: Outer-loop single-rule effect (ces_lens_backfill_rule K=6 vs ces_agent_lens K=6 and vs fewshot_all; exact seed-level permutation + Welch t)",
+    "H7: Mechanistic GoldIn decomposition + random-effects variance decomposition (seed vs item) + MDE power curve + Holm-Bonferroni FWER"
+  ]
+}

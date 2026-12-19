@@ -223,4 +223,6 @@ showcase/forge_ces_trace_20261216/state/
 showcase/forge_ces_trace_20261216/results/report_panel_grid.json
 showcase/forge_clean_ab_20261216/state/
 showcase/forge_clean_ab_20261216/results/attempt_ledger.jsonl
+showcase/forge_phd_factorial_20261218/state/
+showcase/forge_phd_factorial_20261218/results/attempt_ledger.jsonl
 wandb/
